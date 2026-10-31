@@ -1,42 +1,56 @@
 {
-  "app": {
-    "signingConfigs": [],
-    "products": [
+  app: {
+    signingConfigs: [
       {
-        "name": "default",
-        "signingConfig": "default",
-        "targetSdkVersion": "26.0.0",
-        "compatibleSdkVersion": "26.0.0",
-        "runtimeOS": "HarmonyOS",
-        "buildOption": {
-          "strictMode": {
-            "caseSensitiveCheck": true,
-            "useNormalizedOHMUrl": true
-          }
-        }
-      }
+        name: 'default',
+        type: 'HarmonyOS',
+        material: {
+          certpath: '/Users/lihetong/.ohos/config/default_Demos_Hz8NEXVLFHKxxfLHbQKl6bqr8iSVd6ktKFKLihh0=.cer',
+          keyAlias: 'debugKey',
+          keyPassword: '0000001a7344003590bc47c566b1dab2cf1d7d9a285e61a842d4f31a39dd4e472ccabe81f8e40590c855',
+          profile: '/Users/lihetong/.ohos/config/default_Demos_Hz8NEXVLFHKxxfLHbQKl6bqr8iSVd6ktKFKLihh0=.p7b',
+          signAlg: 'SHA256withECDSA',
+          storeFile: '/Users/lihetong/.ohos/config/default_Demos_Hz8NEXVLFHKxxfLHbQKl6bqr8iSVd6ktKFKLihh0=.p12',
+          storePassword: '0000001a7344003590bc47c566b1dab2cf1d7d9a285e61a842d4f31a39dd4e472ccabe81f8e40590c855',
+        },
+      },
     ],
-    "buildModeSet": [
+    products: [
       {
-        "name": "debug",
+        name: 'default',
+        signingConfig: 'default',
+        targetSdkVersion: '26.0.0',
+        compatibleSdkVersion: '26.0.0',
+        runtimeOS: 'HarmonyOS',
+        buildOption: {
+          strictMode: {
+            caseSensitiveCheck: true,
+            useNormalizedOHMUrl: true,
+          },
+        },
+      },
+    ],
+    buildModeSet: [
+      {
+        name: 'debug',
       },
       {
-        "name": "release"
-      }
-    ]
+        name: 'release',
+      },
+    ],
   },
-  "modules": [
+  modules: [
     {
-      "name": "entry",
-      "srcPath": "./entry",
-      "targets": [
+      name: 'entry',
+      srcPath: './entry',
+      targets: [
         {
-          "name": "default",
-          "applyToProducts": [
-            "default"
-          ]
-        }
-      ]
-    }
-  ]
+          name: 'default',
+          applyToProducts: [
+            'default',
+          ],
+        },
+      ],
+    },
+  ],
 }
