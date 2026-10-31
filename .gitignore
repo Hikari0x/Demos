@@ -3,6 +3,7 @@
 **/oh_modules
 /local.properties
 /.idea
+/.cache
 **/build
 **/.preview
 /.hvigor
