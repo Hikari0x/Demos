@@ -2,21 +2,24 @@ import router from '@ohos.router'
 
 @Entry
 @Component
-struct FromPage {
+struct RouterParamsStartPage {
   build() {
     Column({ space: 50 }) {
-      Text('FromPage')
+      Text('RouterParamsStartPage')
         .fontSize(40)
         .fontWeight(FontWeight.Bold)
       Blank()
       Row({ space: 50 }) {
-        Button('push')
+        Button('pushUrl')
           .onClick(() => {
-            router.pushUrl({ url: 'pages/router/back/ToPage' })
-          })
-        Button('replace')
-          .onClick(() => {
-            router.replaceUrl({ url: 'pages/router/back/ToPage' })
+            router.pushUrl({
+              url: 'pages/router/RouterParamsEndPage',
+              params: {
+                id: 10,
+                name: 'zhangsan',
+                age: '20'
+              }
+            })
           })
       }
     }.width('100%')

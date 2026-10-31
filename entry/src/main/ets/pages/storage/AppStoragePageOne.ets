@@ -4,13 +4,13 @@ AppStorage.SetOrCreate('count', 0)
 
 @Entry
 @Component
-struct PageOne {
+struct AppStoragePageOne {
   @StorageLink('count') count: number = 0;
 
   build() {
     Column({ space: 50 }) {
       Column({ space: 20 }) {
-        Text('PageOne(Link)')
+        Text('AppStoragePageOne(Link)')
           .pageOneTextStyle()
         Row({ space: 20 }) {
           Text('count')
@@ -32,13 +32,13 @@ struct PageOne {
           .backgroundColor('#dae8fc')
           .fontColor(Color.Black)
           .onClick(() => {
-            router.pushUrl({ url: 'pages/storage/appStorage/PageTwo' })
+            router.pushUrl({ url: 'pages/storage/AppStoragePageTwo' })
           })
         Button('PageThree')
           .backgroundColor('#d5e8d4')
           .fontColor(Color.Black)
           .onClick(() => {
-            router.pushUrl({ url: 'pages/storage/appStorage/PageThree' })
+            router.pushUrl({ url: 'pages/storage/AppStoragePageThree' })
           })
 
       }

@@ -2,7 +2,7 @@ import router from '@ohos.router';
 
 @Entry
 @Component
-struct Parent {
+struct LifecyclePageA {
   @State flag: boolean = true;
 
   build() {
@@ -12,7 +12,7 @@ struct Parent {
         .fontWeight(FontWeight.Bold)
 
       if (this.flag) {
-        Child()
+        LifecycleChild()
       }
       Blank()
       Row({ space: 50 }) {
@@ -32,12 +32,12 @@ struct Parent {
       Row({ space: 50 }) {
         Button('下一页(push)')
           .onClick(() => {
-            router.pushUrl({ url: 'pages/lifecircle/PageB' })
+            router.pushUrl({ url: 'pages/lifecycle/LifecyclePageB' })
           })
 
         Button('下一页(replace)')
           .onClick(() => {
-            router.replaceUrl({ url: 'pages/lifecircle/PageB' })
+            router.replaceUrl({ url: 'pages/lifecycle/LifecyclePageB' })
           })
       }
 
@@ -48,29 +48,29 @@ struct Parent {
   }
 
   aboutToAppear() {
-    console.log('PageA Parent aboutToAppear')
+    console.log('LifecyclePageA Parent aboutToAppear')
   }
 
   aboutToDisappear() {
-    console.log('PageA Parent aboutToDisappear');
+    console.log('LifecyclePageA Parent aboutToDisappear');
   }
 
   onPageShow() {
-    console.log('PageA onPageShow')
+    console.log('LifecyclePageA onPageShow')
   }
 
   onPageHide() {
-    console.log('PageA onPageHide')
+    console.log('LifecyclePageA onPageHide')
   }
 
   onBackPress() {
-    console.log('PageA onBackPress')
+    console.log('LifecyclePageA onBackPress')
   }
 }
 
 
 @Component
-struct Child {
+struct LifecycleChild {
   build() {
     Text('Child')
       .fontSize(50)
@@ -78,10 +78,10 @@ struct Child {
   }
 
   aboutToAppear() {
-    console.log('PageA Child aboutToAppear')
+    console.log('LifecyclePageA Child aboutToAppear')
   }
 
   aboutToDisappear() {
-    console.log('PageA Child aboutToDisappear')
+    console.log('LifecyclePageA Child aboutToDisappear')
   }
 }

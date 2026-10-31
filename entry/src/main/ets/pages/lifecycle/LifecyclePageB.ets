@@ -1,6 +1,6 @@
 @Entry
 @Component
-struct PageB {
+struct LifecyclePageB {
   build() {
     Column() {
       Text('Page B')
@@ -12,22 +12,22 @@ struct PageB {
   }
 
   onPageShow() {
-    console.log('PageB onPageShow')
+    console.log('LifecyclePageB onPageShow')
   }
 
   onPageHide() {
-    console.log('PageB onPageHide')
+    console.log('LifecyclePageB onPageHide')
   }
 
   onBackPress() {
-    console.log('PageB onBackPress')
+    console.log('LifecyclePageB onBackPress')
   }
 
   aboutToDisappear() {
-    console.log('PageB aboutToDisappear')
+    console.log('LifecyclePageBaboutToDisappear')
   }
 
   aboutToAppear() {
-    console.log('PageB aboutToAppear')
+    console.log('LifecyclePageBaboutToAppear')
   }
 }

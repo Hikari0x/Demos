@@ -1,26 +1,26 @@
 @Entry
 @Component
-struct PageThree {
-  @StorageProp('count') count: number = 0;
+struct AppStoragePageTwo {
+  @StorageLink('count') count: number = 0;
 
   build() {
     Column() {
       Column({ space: 20 }) {
-        Text('PageThree(Prop)')
-          .pageThreeTextStyle()
+        Text('AppStoragePageTwo(Link)')
+          .pageTwoTextStyle()
         Row({ space: 20 }) {
           Text('count')
-            .pageThreeTextStyle()
+            .pageTwoTextStyle()
           Counter() {
             Text(this.count.toString())
-              .pageThreeTextStyle()
+              .pageTwoTextStyle()
           }
           .onInc(() => this.count++)
           .onDec(() => this.count--)
         }
       }.width('90%')
       .padding(20)
-      .backgroundColor('#d5e8d4')
+      .backgroundColor('#dae8fc')
       .borderRadius(10)
     }.width('100%')
     .height('100%')
@@ -29,7 +29,7 @@ struct PageThree {
 }
 
 
-@Extend(Text) function pageThreeTextStyle() {
+@Extend(Text) function pageTwoTextStyle() {
   .fontSize(25)
   .fontWeight(FontWeight.Bold)
 }

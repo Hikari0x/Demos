@@ -1,18 +1,19 @@
 {
   "src": [
     "pages/Index",
-    "light/LightPage",
-    "pages/router/pushAndReplace/SourcePage",
-    "pages/router/pushAndReplace/TargetPage",
-    "pages/router/back/FromPage",
-    "pages/router/back/ToPage",
-    "pages/router/params/StartPage",
-    "pages/router/params/EndPage",
-    "pages/lifecircle/PageA",
-    "pages/lifecircle/PageB",
-    "pages/axios/solution/AxiosPage",
-    "pages/storage/appStorage/PageOne",
-    "pages/storage/appStorage/PageTwo",
-    "pages/storage/appStorage/PageThree"
+    "pages/light/LightPage",
+    "pages/ballgame/BallGamePage",
+    "pages/network/AxiosPage",
+    "pages/lifecycle/LifecyclePageA",
+    "pages/lifecycle/LifecyclePageB",
+    "pages/router/RouterPushReplacePage",
+    "pages/router/RouterPushReplaceTargetPage",
+    "pages/router/RouterBackFromPage",
+    "pages/router/RouterBackToPage",
+    "pages/router/RouterParamsStartPage",
+    "pages/router/RouterParamsEndPage",
+    "pages/storage/AppStoragePageOne",
+    "pages/storage/AppStoragePageTwo",
+    "pages/storage/AppStoragePageThree"
   ]
 }

@@ -6,10 +6,10 @@ interface RouterParams {
 
 @Entry
 @Component
-struct EndPage {
+struct RouterParamsEndPage {
   build() {
     Column({ space: 50 }) {
-      Text('EndPage')
+      Text('RouterParamsEndPage')
         .fontSize(40)
         .fontWeight(FontWeight.Bold)
       Blank()

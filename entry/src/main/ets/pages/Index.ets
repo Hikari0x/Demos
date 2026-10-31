@@ -21,7 +21,15 @@ struct Index {
                 .width(160)
                 .backgroundColor('#FF9500')
                 .onClick(() => {
-                    router.pushUrl({ url: 'light/LightPage' })
+                    router.pushUrl({ url: 'pages/light/LightPage' })
+                })
+
+            Button('弹球游戏')
+                .fontSize(18)
+                .width(160)
+                .backgroundColor('#409EFF')
+                .onClick(() => {
+                    router.pushUrl({ url: 'pages/ballgame/BallGamePage' })
                 })
         }
         .width('100%')

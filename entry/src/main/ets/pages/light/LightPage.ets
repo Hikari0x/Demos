@@ -11,17 +11,17 @@ struct LightPage {
         .fontColor(this.isOn ? '#FF9500' : '#999999')
 
       if (this.isOn) {
-        Image('light/practice/images/img_light.png')
+        Image($r('app.media.img_light'))
           .width('80%')
           .borderRadius(20)
       } else {
-        Image('light/practice/images/img_dark.png')
+        Image($r('app.media.img_dark'))
           .width('80%')
           .borderRadius(20)
       }
 
       Button({ type: ButtonType.Circle }) {
-        Image('light/practice/images/icon_switch.png')
+        Image($r('app.media.icon_switch'))
           .width(40)
           .height(40)
       }

@@ -2,7 +2,7 @@ import router from '@ohos.router'
 
 @Entry
 @Component
-struct ToPage {
+struct RouterBackToPage {
   build() {
     Column() {
       Row() {
@@ -18,7 +18,7 @@ struct ToPage {
         router.back()
       })
 
-      Text('ToPage')
+      Text('RouterBackToPage')
         .fontSize(40)
         .fontWeight(FontWeight.Bold)
         .margin({ top: 130 })

@@ -1,23 +1,22 @@
 import router from '@ohos.router'
+
 @Entry
 @Component
-struct SourcePage {
+struct RouterBackFromPage {
   build() {
     Column({ space: 50 }) {
-      Text('SourcePage')
+      Text('RouterBackFromPage')
         .fontSize(40)
         .fontWeight(FontWeight.Bold)
       Blank()
       Row({ space: 50 }) {
         Button('push')
           .onClick(() => {
-            //todo:pushUrl
-            router.pushUrl({url:'pages/router/pushAndReplace/TargetPage'})
+            router.pushUrl({ url: 'pages/router/RouterBackToPage' })
           })
         Button('replace')
           .onClick(() => {
-            //todo:replaceUrl
-            router.replaceUrl({url:'pages/router/pushAndReplace/TargetPage'})
+            router.replaceUrl({ url: 'pages/router/RouterBackToPage' })
           })
       }
     }.width('100%')

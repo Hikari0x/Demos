@@ -1,9 +1,9 @@
 @Entry
 @Component
-struct TargetPage {
+struct RouterPushReplaceTargetPage {
   build() {
     Column({ space: 50 }) {
-      Text('TargetPage')
+      Text('RouterPushReplaceTargetPage')
         .fontSize(40)
         .fontWeight(FontWeight.Bold)
       Blank()
