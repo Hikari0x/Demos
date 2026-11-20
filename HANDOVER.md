@@ -2,14 +2,14 @@
 
 > **用途**：本文档是 Demos 项目的开发记录与交接入口，记录工作背景、已确认的决策、问题清单及解决状态、当前进度与关键技术事实。任何新会话或接手人应先读完本文档再继续工作。
 > **维护约定**：每完成一个阶段性步骤（提交、打 tag、方案变更）后，必须同步更新本文档的「进度快照」与「下一步行动」两节；每批次收尾时同步 CHANGELOG.md。
-> **最后更新**：2026-11-21（v1.4 目录规范对齐完成：工程迁入 mobile/，HANDOVER 移根级，新增 docs/architecture.md）
+> **最后更新**：2026-11-21（会话收尾：v1.3 功能收敛 + v1.4 目录规范对齐已完成并推送 cnb，下步 v1.5 弹球游戏迭代）
 
 ---
 
 ## 1. 项目背景
 
-- **项目**：HarmonyOS ArkTS/ArkUI 练习示例项目（bundleName: `com.example.demos`），包含路由、生命周期、状态管理、网络请求、弹球小游戏等 Demo。
-- **业主工作流**：练习型项目 —— 通常「AI 生成一遍 → 手写一遍」学习。因此项目里存在刻意重复的页面，属正常现象，**不要**当垃圾代码删除。
+- **项目**：HarmonyOS ArkTS/ArkUI 应用（bundleName: `com.example.demos`），主体为**弹球小游戏**，保留**开关灯**课程作业入口（历史示例页面已于 v1.3 按业主要求移除，详见 CHANGELOG [1.3]）。
+- **业主工作流**：练习型项目 —— 通常「AI 生成一遍 → 手写一遍」学习。（历史备注：早期「刻意重复的页面不要删」的约定已被 v1.3 转向取代，以业主最新指令为准。）
 - **改造目标**（业主原话）：改造成**可持续的企业级项目**，方便后续新增东西。
 - **项目定位**（2026-11-21 业主确认转向）：主体 = **弹球小游戏**（业主自己的 AI 扩展应用，主发展方向，纯代码绘制、不导入图片资源）；**开关灯**为老师要求的课程作业，保留入口；其余示例全部移除。
 - **分支**：`main`；**远程**：cnb（业主指定推送目标，2026-11-20 确认）/ gitcode / gitee / github 四个远程；**提交**：业主已授权自动提交，推送走 cnb。
@@ -39,7 +39,7 @@
 | 6 | 文案硬编码：中文标题直接写代码，未用 `zh_CN`/`en_US` 资源 | ⏳ 范围缩小：仅剩开关灯与游戏文案，随游戏迭代一并处理 |
 | 7 ★ | `count` 存储键冲突：首页 `PersistProp('count')` 与 `AppStoragePageOne` 的 `SetOrCreate('count')` 操作同一键，互相重置 | ✅ v1.1 解决：拆分 `PERSIST_COUNT_KEY`（persistCount）/ `STORAGE_DEMO_COUNT_KEY`（storageDemoCount） |
 
-## 4. 目标架构（已批准）
+## 4. 目标架构（v1.1 历史规划，关键机制仍有效）
 
 ```
 entry/src/main/ets/
@@ -59,7 +59,7 @@ entry/src/main/ets/
 
 **关键机制**：`RouteName` 常量 + `DemoConfig` 单一数据源，`router_map.json`（JSON 无法引用常量，保持手写但路由名字符串与 `RouteName` 一一对应）+ `DemoConfig` 引用 `RouteName`，消除不同步风险。
 
-> 落地说明：`common/utils/` 第一批未建（暂无工具类需求，避免空目录），需要时再建；`service/` 第二批建。
+> 落地说明（v1.4 时点）：工程实际位于 `mobile/entry/src/main/ets/`；`AppConstants.ets` 已随 v1.3 首页计数器移除而删除（游戏需要存储 key 时重建）；`utils/`、`service/` 未建，游戏需要时再建；上图 `service/` 规划已作废。
 
 ## 5. 分批实施计划
 
@@ -92,8 +92,8 @@ entry/src/main/ets/
 - **路由体系**：`Navigation(pathStack)` Stack 模式 + 系统路由表。`module.json5` 已声明 `"routerMap": "$profile:router_map"`；`main_pages.json` 仅注册 `pages/Index`（唯一 `@Entry`）。**不要再加 `.navDestination()` builder**（与路由表互斥）。
 - **页面固定模式**：`@Component struct` + `build()` 根节点 `NavDestination` + 文件尾 `@Builder export function XxxPageBuilder(): void { XxxPage() }`。
 - **V1/V2 状态管理并存**：`BallGamePage` 是 `@ComponentV2` + `@ObservedV2`/`@Trace`；其余页面是 V1 `@Component`。V1/V2 不可在同一 struct 内混用；新增页面任选一代，但整个 struct 必须一致。
-- **取参方式**：`RouterParamsEndPage` 在 `NavDestination().onReady()` 里 `context.pathInfo.param as RouterParams` 取参（struct 内无法用生命周期钩子拿 NavDestinationContext）。
-- **`LifecycleChild` 子组件**内嵌在 `LifecyclePageA.ets` 文件里。
+- **取参方式**：目标页在 `NavDestination().onReady((ctx: NavDestinationContext) => {...})` 里 `ctx.pathInfo.param as XxxParams` 取参（struct 内无法用生命周期钩子拿 NavDestinationContext）。
+- **现存页面**（v1.3 后仅 3 个）：`Index`（首页启动器）、`LightPage`（开关灯，使用 img_light/img_dark/icon_switch 三张图片）、`BallGamePage`（弹球游戏，纯 Shape 绘制、无图片资源）。
 - **构建命令链**（v1.4 起均在 `mobile/` 工程目录内执行）：改完所有 .ets → `devecocli check arkts <files>`（一次性，勿逐文件跑）→ `devecocli build`（必须成功才算完成）。构建成功后如需真机运行用 `devecocli run --skip-build`。
 - **ArkTS 硬约束**（高频）：禁 `any/unknown`、对象字面量必须有显式类型、`ForEach` 必须给 key、常量用 `class` + `static readonly`、禁解构、泛型调用显式标参、`@Builder` 返回 void 不可链式、文件顶层 interface/class 不可重名（`arkts-no-decl-merging`）。
 - **签名**：`build-profile.json5` 已含本机调试签名（HarmonyOS 26.0.0），勿改动签名段落。
@@ -108,7 +108,7 @@ entry/src/main/ets/
 
 ## 9. 下一步行动
 
-v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）已完成，项目已转向**弹球游戏发展方向**：
+v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4（目录规范对齐）均已完成并推送 cnb（2026-11-21 会话收尾时最新提交 `16b7b49`、最新 tag `v1.4`）。项目已转向**弹球游戏发展方向**：
 
 - **弹球游戏发展路线（无图片资源、纯代码绘制）**：
   1. 视觉：Shape 体系（Circle/Polygon/Path）+ 三种渐变（linear/radial/sweep）+ shadow 辉光 + 纯代码粒子系统（拖尾残影、碰撞爆裂）；实体增多后改 Canvas 逐帧自绘；
@@ -118,3 +118,4 @@ v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）已完�
   5. 架构：游戏状态机（菜单 / 进行中 / 暂停 / 结算）、固定时间步长物理、游戏常量收敛 `common/constants`；
   6. 逐版本迭代，每版交付一个可感知的玩法 / 视觉增量。
 - 文案资源化（问题清单 #6）：随游戏重构一并处理。
+- **下个会话从这里开始**：与业主确认 v1.5 主题后，从上方路线第 1 条（视觉：粒子拖尾 + 渐变辉光）或第 4 条（玩法目标物）入手；构建命令在 `mobile/` 内执行；完成后按惯例更新 CHANGELOG / 本文档并推送 cnb。
