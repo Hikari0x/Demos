@@ -8,7 +8,8 @@
 |---|---|
 | [README.md](README.md) | 项目说明文档（本文件）：项目是什么、怎么跑起来、怎么扩展 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录文档：按版本记录所有显著变更 |
-| [docs/HANDOVER.md](docs/HANDOVER.md) | 开发记录文档：改造背景、已确认决策、实施计划与关键技术事实 |
+| [HANDOVER.md](HANDOVER.md) | 开发记录文档：改造背景、已确认决策、实施计划与关键技术事实 |
+| [docs/architecture.md](docs/architecture.md) | 架构说明：仓库目录规范与 mobile/ 工程内部架构 |
 
 ## 版本策略
 
@@ -49,7 +50,7 @@
 
 实现要点：`@ComponentV2` + `@ObservedV2`/`@Trace` 驱动球体位置刷新，`setInterval` 16ms 定时器驱动物理循环（碰撞检测、边界反弹、出口回收）。
 
-**发展方向**（v1.3 确立）：**纯代码绘制、不导入任何图片资源** —— 全部视觉由 ArkUI 图形能力（Shape 体系、渐变、阴影、粒子）实现；玩法从「碰撞计数」向有目标的关卡制演进。路线图见 [docs/HANDOVER.md](docs/HANDOVER.md)。
+**发展方向**（v1.3 确立）：**纯代码绘制、不导入任何图片资源** —— 全部视觉由 ArkUI 图形能力（Shape 体系、渐变、阴影、粒子）实现；玩法从「碰撞计数」向有目标的关卡制演进。路线图见 [HANDOVER.md](HANDOVER.md)。
 
 ## 架构分层
 
@@ -69,37 +70,34 @@ entry/src/main/ets/
 
 ## 目录结构
 
+仓库根级文档 + 平台工程子目录（v1.4 起对齐 mark-reading 目录规范，详见 [docs/architecture.md](docs/architecture.md)）：
+
 ```
 Demos
-├── AppScope/                     # 应用级配置与资源
-│   └── app.json5                 # bundleName: com.example.demos
+├── mobile/                        # HarmonyOS 工程（整体迁入）
+│   ├── AppScope/                  # 应用级配置（app.json5：包名 / versionName 与 git tag 同步）
+│   ├── entry/                     # 唯一 HAP 模块
+│   │   └── src/main/ets/
+│   │       ├── entryability/      # EntryAbility 入口
+│   │       ├── common/            # 共享层（组件 / 常量 / 主题）
+│   │       ├── model/             # 数据层（菜单模型与单一数据源）
+│   │       └── pages/             # Index（首页）/ ballgame（弹球游戏）/ light（开关灯）
+│   ├── build-profile.json5        # 签名、SDK 版本、模块配置
+│   ├── oh-package.json5           # 依赖
+│   └── hvigorfile.ts              # 构建脚本入口
 ├── docs/
-│   └── HANDOVER.md               # 开发记录文档（背景/决策/计划/技术事实）
-├── entry/                        # 主模块（唯一 HAP 模块）
-│   ├── src/main/ets/
-│   │   ├── entryability/         # EntryAbility 入口
-│   │   ├── common/               # 共享层（组件/常量/主题）
-│   │   ├── model/                # 数据层（菜单模型与单一数据源）
-│   │   └── pages/                # 页面
-│   │       ├── Index.ets         # 首页（应用入口、双入口启动器）
-│   │       ├── ballgame/         # 弹球小游戏（项目主体）
-│   │       └── light/            # 开关灯（课程作业）
-│   ├── src/main/resources/
-│   │   ├── base/profile/main_pages.json   # @Entry 页面注册表（仅首页 Index）
-│   │   ├── base/profile/router_map.json   # 系统路由表（NavDestination 页面注册）
-│   │   └── base/media/                    # 图片资源
-│   └── src/ohosTest/             # 单元测试
-├── build-profile.json5           # 签名、SDK 版本、模块配置
-├── oh-package.json5              # 依赖（@ohos/axios 等）
-├── CHANGELOG.md                  # 变更记录文档（按 1.x 版本记录）
-└── hvigorfile.ts                 # 构建脚本入口
+│   └── architecture.md            # 架构说明
+├── README.md                      # 项目说明文档（本文件）
+├── CHANGELOG.md                   # 变更记录文档
+├── HANDOVER.md                    # 开发记录文档
+└── .gitignore                     # 根级忽略规则（HarmonyOS 专用规则在 mobile/.gitignore）
 ```
 
 ## 快速开始
 
 ### 方式一：DevEco Studio
 
-1. 使用 DevEco Studio 打开项目根目录；
+1. 使用 DevEco Studio 打开 `mobile/` 目录（v1.4 起工程整体位于该目录）；
 2. 等待 ohpm 自动安装依赖（或手动执行 `ohpm install`）；
 3. 连接真机或启动模拟器，配置签名（File → Project Structure → Signing Configs）；
 4. 点击 Run 运行。
@@ -107,6 +105,8 @@ Demos
 ### 方式二：命令行
 
 ```bash
+cd mobile
+
 # 安装依赖
 ohpm install
 
@@ -119,6 +119,8 @@ devecocli run
 ```
 
 ## 开发工作流
+
+以下命令均在 `mobile/` 目录内执行：
 
 ```bash
 # 1. 静态检查：对本批次改动的全部 .ets 文件一次性执行（勿逐文件跑）

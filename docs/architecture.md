@@ -1,0 +1,72 @@
+# 架构说明（architecture）
+
+> 本文档描述 Demos 仓库的目录规范与 mobile/ 工程的内部架构。版本路线见 [CHANGELOG.md](../CHANGELOG.md)，开发记录与决策见 [HANDOVER.md](../HANDOVER.md)。
+
+## 1. 仓库结构（v1.4 起，对齐 mark-reading 目录规范）
+
+```
+Demos/
+├── mobile/          HarmonyOS 工程（整体：AppScope / entry / hvigor 构建体系）
+├── docs/            架构与设计文档（本文件）
+├── README.md        项目说明文档
+├── CHANGELOG.md     变更记录文档（按 1.x 版本记录）
+├── HANDOVER.md      开发记录 / 交接文档（决策、进度、技术事实）
+└── .gitignore       根级通用忽略规则（HarmonyOS 专用规则在 mobile/.gitignore）
+```
+
+- 三份核心文档放仓库根级，平台工程独立子目录，职责一目了然；
+- 若未来出现 Web / Server 端，按同规范新增 `web/`、`server/` 目录；
+- `mobile/` 内保留原 HarmonyOS 专用 `.gitignore`（oh_modules / build / .hvigor 等）。
+
+## 2. mobile/ 工程架构
+
+```
+mobile/
+├── AppScope/app.json5        应用级配置（bundleName: com.example.demos、versionName 与 git tag 同步）
+└── entry/                    唯一 HAP 模块
+    └── src/main/
+        ├── module.json5      模块配置（routerMap / mainPages 声明，无敏感权限）
+        ├── resources/
+        │   ├── base/profile/router_map.json   系统路由表（2 条路由）
+        │   ├── base/profile/main_pages.json   @Entry 注册表（仅首页 Index）
+        │   └── base/media/                    图片资源（仅开关灯作业使用）
+        └── ets/
+            ├── entryability/  EntryAbility 入口
+            ├── common/        共享层
+            │   ├── components/DemoCard.ets    通用菜单卡片
+            │   ├── constants/RouteName.ets    路由名常量
+            │   └── theme/AppTheme.ets         主题（颜色/字号/间距唯一来源）
+            ├── model/
+            │   ├── DemoMenuItem.ets           菜单项模型
+            │   └── DemoConfig.ets             菜单单一数据源
+            └── pages/
+                ├── Index.ets                  首页（唯一 @Entry，双入口启动器）
+                ├── ballgame/BallGamePage.ets  弹球小游戏（项目主体）
+                └── light/LightPage.ets        开关灯（课程作业）
+```
+
+### 路由体系
+
+- `Navigation(pathStack)` Stack 模式 + 系统路由表（`module.json5` 声明 `"routerMap": "$profile:router_map"`）；
+- 仅首页 `pages/Index` 保留 `@Entry` 并在 `main_pages.json` 注册；其余页面 `build()` 根节点为 `NavDestination`，文件尾 `@Builder export function XxxPageBuilder(): void { XxxPage() }`；
+- 路由名收敛到 `RouteName` 常量，菜单数据源为 `DemoConfig`（新增页面不改 `Index.ets`）。
+
+### 弹球游戏
+
+- `@ComponentV2` + `@ObservedV2`/`@Trace` 驱动渲染，`setInterval` 16ms 定时器驱动物理循环；
+- 发展方向：纯代码绘制、不导入图片资源（Shape/渐变/粒子/Canvas），玩法向有目标的关卡制演进，路线图见 [HANDOVER.md](../HANDOVER.md) 第 9 节。
+
+## 3. 构建与运行（均在 mobile/ 目录内执行）
+
+```bash
+cd mobile
+ohpm install          # 安装依赖（ohpm 位于 DevEco Studio 内置工具链）
+devecocli build       # 构建（或 hvigorw assembleHap）
+devecocli run --skip-build   # 运行到已连接设备/模拟器
+```
+
+DevEco Studio 打开 `mobile/` 目录即可识别工程。
+
+## 4. 版本管理
+
+- git 版本 1.x 顺延（v1.4 → tag `v1.4`），`AppScope/app.json5` 的 `versionName`（1.4.0）与 `versionCode`（1040000）随版本同步。

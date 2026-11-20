@@ -4,6 +4,22 @@
 
 **版本策略**：采用 **1.x 顺延** —— 每个开发批次或里程碑递增 0.1（`1.0 → 1.1 → 1.2 …`），每个版本对应一个 git tag；文档优化等无代码变更的批次同样占用版本号；自本版起 `AppScope/app.json5` 的 `versionName` / `versionCode` 随版本同步更新。
 
+## [1.4] - 2026-11-21
+
+目录规范对齐（参考 mark-reading 仓库结构）：根级文档三件套 + 平台工程子目录。
+
+### 变更
+
+- **HarmonyOS 工程整体迁入 `mobile/`**（AppScope、entry、hvigor 构建体系、构建脚本与配置，git 历史保留为 rename）；
+- **HANDOVER.md 从 `docs/` 移至仓库根级**，与 README.md / CHANGELOG.md 并列；
+- **`.gitignore` 拆分**：根级保留通用忽略规则（macOS / IDE），HarmonyOS 专用规则随工程保留在 `mobile/.gitignore`；
+- README 同步新目录结构、构建命令（需先进入 `mobile/`）与文档导航；
+- `AppScope/app.json5`：versionName 1.3.0 → **1.4.0**，versionCode 1030000 → 1040000。
+
+### 新增
+
+- **`docs/architecture.md`**：仓库目录规范说明、mobile/ 工程内部架构（路由体系 / 分层 / 弹球游戏）、构建方式与版本管理约定。
+
 ## [1.3] - 2026-11-21
 
 功能收敛：确立项目主体（弹球小游戏 + 开关灯作业入口），移除全部无关示例。

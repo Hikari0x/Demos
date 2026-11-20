@@ -2,7 +2,7 @@
 
 > **用途**：本文档是 Demos 项目的开发记录与交接入口，记录工作背景、已确认的决策、问题清单及解决状态、当前进度与关键技术事实。任何新会话或接手人应先读完本文档再继续工作。
 > **维护约定**：每完成一个阶段性步骤（提交、打 tag、方案变更）后，必须同步更新本文档的「进度快照」与「下一步行动」两节；每批次收尾时同步 CHANGELOG.md。
-> **最后更新**：2026-11-21（v1.3 功能收敛完成：聚焦弹球小游戏 + 开关灯作业入口）
+> **最后更新**：2026-11-21（v1.4 目录规范对齐完成：工程迁入 mobile/，HANDOVER 移根级，新增 docs/architecture.md）
 
 ---
 
@@ -25,6 +25,7 @@
 | 推送远程 | cnb（业主 2026-11-20 指定：「remote 里有 cnb 的仓库列表，直接推送就可以了」） |
 | 文档 | README（项目说明）+ CHANGELOG（变更记录）+ 本文件（开发记录），三份每批次同步 |
 | 模块形态 | 第一批仍单模块（entry）；common 稳定后再评估拆 HAR（第二批之后） |
+| 目录规范（2026-11-21） | 对齐 mark-reading：根级 README/CHANGELOG/HANDOVER + docs/architecture.md；HarmonyOS 工程整体在 `mobile/`；根级 .gitignore 通用规则 + `mobile/.gitignore` 专用规则；未来 Web/Server 端按同规范加 `web/`、`server/` 目录 |
 
 ## 3. 问题清单（★ = 第一批项，已于 v1.1 解决；其余为第二批待办）
 
@@ -84,6 +85,7 @@ entry/src/main/ets/
 - [x] v1.1 提交 + tag + 本文档进度同步
 - [x] v1.2 文档体系优化（README 新增文档导航/版本策略/开发工作流/标准页面模板/开发约定；CHANGELOG 补版本策略；本文档问题清单状态化、计划归档）+ 提交 + tag + 推送 cnb
 - [x] v1.3 功能收敛（2026-11-21 业主确认主体 = 弹球游戏 + 开关灯作业入口）：移除 12 个无关示例页面、首页持久化计数器、axios 依赖与 INTERNET 权限；AppScope 版本对齐（1.3.0）；check/build 通过
+- [x] v1.4 目录规范对齐（参考 mark-reading）：HarmonyOS 工程整体迁入 `mobile/`（git rename 保留历史）；HANDOVER.md 移至根级；.gitignore 拆分为根级通用 + mobile/ 专用；新增 `docs/architecture.md`；AppScope 版本 1.4.0；mobile/ 内构建验证通过
 
 ## 7. 关键技术事实（读码结论，接手必读）
 
@@ -92,7 +94,7 @@ entry/src/main/ets/
 - **V1/V2 状态管理并存**：`BallGamePage` 是 `@ComponentV2` + `@ObservedV2`/`@Trace`；其余页面是 V1 `@Component`。V1/V2 不可在同一 struct 内混用；新增页面任选一代，但整个 struct 必须一致。
 - **取参方式**：`RouterParamsEndPage` 在 `NavDestination().onReady()` 里 `context.pathInfo.param as RouterParams` 取参（struct 内无法用生命周期钩子拿 NavDestinationContext）。
 - **`LifecycleChild` 子组件**内嵌在 `LifecyclePageA.ets` 文件里。
-- **构建命令链**：改完所有 .ets → `devecocli check arkts <files>`（一次性，勿逐文件跑）→ `devecocli build`（必须成功才算完成）。构建成功后如需真机运行用 `devecocli run --skip-build`。
+- **构建命令链**（v1.4 起均在 `mobile/` 工程目录内执行）：改完所有 .ets → `devecocli check arkts <files>`（一次性，勿逐文件跑）→ `devecocli build`（必须成功才算完成）。构建成功后如需真机运行用 `devecocli run --skip-build`。
 - **ArkTS 硬约束**（高频）：禁 `any/unknown`、对象字面量必须有显式类型、`ForEach` 必须给 key、常量用 `class` + `static readonly`、禁解构、泛型调用显式标参、`@Builder` 返回 void 不可链式、文件顶层 interface/class 不可重名（`arkts-no-decl-merging`）。
 - **签名**：`build-profile.json5` 已含本机调试签名（HarmonyOS 26.0.0），勿改动签名段落。
 
