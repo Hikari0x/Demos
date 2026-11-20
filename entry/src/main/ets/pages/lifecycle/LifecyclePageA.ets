@@ -1,50 +1,64 @@
-import router from '@ohos.router';
-
-@Entry
 @Component
 struct LifecyclePageA {
   @State flag: boolean = true;
+  pathStack: NavPathStack = new NavPathStack()
 
   build() {
-    Column({ space: 50 }) {
-      Text('Page A')
-        .fontSize(50)
-        .fontWeight(FontWeight.Bold)
+    NavDestination() {
+      Column({ space: 50 }) {
+        Text('Page A')
+          .fontSize(50)
+          .fontWeight(FontWeight.Bold)
 
-      if (this.flag) {
-        LifecycleChild()
-      }
-      Blank()
-      Row({ space: 50 }) {
-        Button('Child消失')
-          .backgroundColor(Color.Orange)
-          .onClick(() => {
-            this.flag = false;
-          })
+        if (this.flag) {
+          LifecycleChild()
+        }
+        Blank()
+        Row({ space: 50 }) {
+          Button('Child消失')
+            .backgroundColor(Color.Orange)
+            .onClick(() => {
+              this.flag = false;
+            })
 
-        Button('Child出现')
-          .backgroundColor(Color.Green)
-          .onClick(() => {
-            this.flag = true;
-          })
-      }.margin({ bottom: 100 })
+          Button('Child出现')
+            .backgroundColor(Color.Green)
+            .onClick(() => {
+              this.flag = true;
+            })
+        }.margin({ bottom: 100 })
 
-      Row({ space: 50 }) {
-        Button('下一页(push)')
-          .onClick(() => {
-            router.pushUrl({ url: 'pages/lifecycle/LifecyclePageB' })
-          })
+        Row({ space: 50 }) {
+          Button('下一页(push)')
+            .onClick(() => {
+              this.pathStack.pushPathByName('LifecyclePageB', null)
+            })
 
-        Button('下一页(replace)')
-          .onClick(() => {
-            router.replaceUrl({ url: 'pages/lifecycle/LifecyclePageB' })
-          })
-      }
+          Button('下一页(replace)')
+            .onClick(() => {
+              this.pathStack.replacePathByName('LifecyclePageB', null)
+            })
+        }
 
-    }.width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .padding({ top: 200, bottom: 20 })
+      }.width('100%')
+      .height('100%')
+      .justifyContent(FlexAlign.Center)
+      .padding({ top: 20, bottom: 20 })
+    }
+    .title('生命周期 Page A')
+    .onReady((context: NavDestinationContext) => {
+      this.pathStack = context.pathStack
+    })
+    .onShown(() => {
+      console.log('LifecyclePageA onShown')
+    })
+    .onHidden(() => {
+      console.log('LifecyclePageA onHidden')
+    })
+    .onBackPressed(() => {
+      console.log('LifecyclePageA onBackPressed')
+      return false
+    })
   }
 
   aboutToAppear() {
@@ -54,18 +68,11 @@ struct LifecyclePageA {
   aboutToDisappear() {
     console.log('LifecyclePageA Parent aboutToDisappear');
   }
+}
 
-  onPageShow() {
-    console.log('LifecyclePageA onPageShow')
-  }
-
-  onPageHide() {
-    console.log('LifecyclePageA onPageHide')
-  }
-
-  onBackPress() {
-    console.log('LifecyclePageA onBackPress')
-  }
+@Builder
+export function LifecyclePageABuilder(): void {
+  LifecyclePageA()
 }
 
 

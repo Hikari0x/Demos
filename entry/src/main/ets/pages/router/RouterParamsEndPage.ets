@@ -1,26 +1,45 @@
-import router from '@ohos.router'
-
 interface RouterParams {
+  id: number
   name: string
+  age: string
 }
 
-@Entry
 @Component
 struct RouterParamsEndPage {
+  @State receivedName: string = ''
+
   build() {
-    Column({ space: 50 }) {
-      Text('RouterParamsEndPage')
-        .fontSize(40)
-        .fontWeight(FontWeight.Bold)
-      Blank()
-      Button('打印参数')
-        .onClick(() => {
-          const params = router.getParams() as RouterParams
-          console.log(`name:${params.name}`)
-        })
-    }.width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .padding({ top: 200, bottom: 200 })
+    NavDestination() {
+      Column({ space: 50 }) {
+        Text('RouterParamsEndPage')
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+
+        Text(this.receivedName === '' ? '未收到参数' : `收到参数 name: ${this.receivedName}`)
+          .fontSize(20)
+          .fontColor('#409EFF')
+
+        Blank()
+        Button('打印参数')
+          .onClick(() => {
+            console.log(`name:${this.receivedName}`)
+          })
+      }.width('100%')
+      .height('100%')
+      .justifyContent(FlexAlign.Center)
+      .padding({ top: 20, bottom: 20 })
+    }
+    .title('参数接收页')
+    .onReady((context: NavDestinationContext) => {
+      const rawParams = context.pathInfo.param as RouterParams
+      if (rawParams !== null && rawParams !== undefined) {
+        this.receivedName = rawParams.name
+      }
+    })
   }
+}
+
+@Builder
+export function RouterParamsEndPageBuilder(): void {
+  RouterParamsEndPage()
 }

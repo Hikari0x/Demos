@@ -1,0 +1,74 @@
+{
+  "routerMap": [
+    {
+      "name": "LightPage",
+      "buildFunction": "LightPageBuilder",
+      "pageSourceFile": "src/main/ets/pages/light/LightPage.ets"
+    },
+    {
+      "name": "BallGamePage",
+      "buildFunction": "BallGamePageBuilder",
+      "pageSourceFile": "src/main/ets/pages/ballgame/BallGamePage.ets"
+    },
+    {
+      "name": "AxiosPage",
+      "buildFunction": "AxiosPageBuilder",
+      "pageSourceFile": "src/main/ets/pages/network/AxiosPage.ets"
+    },
+    {
+      "name": "LifecyclePageA",
+      "buildFunction": "LifecyclePageABuilder",
+      "pageSourceFile": "src/main/ets/pages/lifecycle/LifecyclePageA.ets"
+    },
+    {
+      "name": "LifecyclePageB",
+      "buildFunction": "LifecyclePageBBuilder",
+      "pageSourceFile": "src/main/ets/pages/lifecycle/LifecyclePageB.ets"
+    },
+    {
+      "name": "RouterPushReplacePage",
+      "buildFunction": "RouterPushReplacePageBuilder",
+      "pageSourceFile": "src/main/ets/pages/router/RouterPushReplacePage.ets"
+    },
+    {
+      "name": "RouterPushReplaceTargetPage",
+      "buildFunction": "RouterPushReplaceTargetPageBuilder",
+      "pageSourceFile": "src/main/ets/pages/router/RouterPushReplaceTargetPage.ets"
+    },
+    {
+      "name": "RouterBackFromPage",
+      "buildFunction": "RouterBackFromPageBuilder",
+      "pageSourceFile": "src/main/ets/pages/router/RouterBackFromPage.ets"
+    },
+    {
+      "name": "RouterBackToPage",
+      "buildFunction": "RouterBackToPageBuilder",
+      "pageSourceFile": "src/main/ets/pages/router/RouterBackToPage.ets"
+    },
+    {
+      "name": "RouterParamsStartPage",
+      "buildFunction": "RouterParamsStartPageBuilder",
+      "pageSourceFile": "src/main/ets/pages/router/RouterParamsStartPage.ets"
+    },
+    {
+      "name": "RouterParamsEndPage",
+      "buildFunction": "RouterParamsEndPageBuilder",
+      "pageSourceFile": "src/main/ets/pages/router/RouterParamsEndPage.ets"
+    },
+    {
+      "name": "AppStoragePageOne",
+      "buildFunction": "AppStoragePageOneBuilder",
+      "pageSourceFile": "src/main/ets/pages/storage/AppStoragePageOne.ets"
+    },
+    {
+      "name": "AppStoragePageTwo",
+      "buildFunction": "AppStoragePageTwoBuilder",
+      "pageSourceFile": "src/main/ets/pages/storage/AppStoragePageTwo.ets"
+    },
+    {
+      "name": "AppStoragePageThree",
+      "buildFunction": "AppStoragePageThreeBuilder",
+      "pageSourceFile": "src/main/ets/pages/storage/AppStoragePageThree.ets"
+    }
+  ]
+}

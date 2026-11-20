@@ -1,30 +1,40 @@
-import router from '@ohos.router'
-
-@Entry
 @Component
 struct RouterBackFromPage {
+  pathStack: NavPathStack = new NavPathStack()
+
   build() {
-    Column({ space: 50 }) {
-      Text('RouterBackFromPage')
-        .fontSize(40)
-        .fontWeight(FontWeight.Bold)
-      Blank()
-      Row({ space: 50 }) {
-        Button('push')
-          .onClick(() => {
-            router.pushUrl({ url: 'pages/router/RouterBackToPage' })
-          })
-        Button('replace')
-          .onClick(() => {
-            router.replaceUrl({ url: 'pages/router/RouterBackToPage' })
-          })
-      }
-    }.width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .padding({
-      top: 200,
-      bottom: 200
+    NavDestination() {
+      Column({ space: 50 }) {
+        Text('RouterBackFromPage')
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+        Blank()
+        Row({ space: 50 }) {
+          Button('push')
+            .onClick(() => {
+              this.pathStack.pushPathByName('RouterBackToPage', null)
+            })
+          Button('replace')
+            .onClick(() => {
+              this.pathStack.replacePathByName('RouterBackToPage', null)
+            })
+        }
+      }.width('100%')
+      .height('100%')
+      .justifyContent(FlexAlign.Center)
+      .padding({
+        top: 20,
+        bottom: 20
+      })
+    }
+    .title('路由返回（pop）')
+    .onReady((context: NavDestinationContext) => {
+      this.pathStack = context.pathStack
     })
   }
+}
+
+@Builder
+export function RouterBackFromPageBuilder(): void {
+  RouterBackFromPage()
 }

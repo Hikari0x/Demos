@@ -1,19 +1,5 @@
 {
   "src": [
-    "pages/Index",
-    "pages/light/LightPage",
-    "pages/ballgame/BallGamePage",
-    "pages/network/AxiosPage",
-    "pages/lifecycle/LifecyclePageA",
-    "pages/lifecycle/LifecyclePageB",
-    "pages/router/RouterPushReplacePage",
-    "pages/router/RouterPushReplaceTargetPage",
-    "pages/router/RouterBackFromPage",
-    "pages/router/RouterBackToPage",
-    "pages/router/RouterParamsStartPage",
-    "pages/router/RouterParamsEndPage",
-    "pages/storage/AppStoragePageOne",
-    "pages/storage/AppStoragePageTwo",
-    "pages/storage/AppStoragePageThree"
+    "pages/Index"
   ]
 }

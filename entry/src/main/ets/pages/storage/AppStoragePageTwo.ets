@@ -1,30 +1,32 @@
-@Entry
 @Component
 struct AppStoragePageTwo {
   @StorageLink('count') count: number = 0;
 
   build() {
-    Column() {
-      Column({ space: 20 }) {
-        Text('AppStoragePageTwo(Link)')
-          .pageTwoTextStyle()
-        Row({ space: 20 }) {
-          Text('count')
+    NavDestination() {
+      Column() {
+        Column({ space: 20 }) {
+          Text('AppStoragePageTwo(Link)')
             .pageTwoTextStyle()
-          Counter() {
-            Text(this.count.toString())
+          Row({ space: 20 }) {
+            Text('count')
               .pageTwoTextStyle()
+            Counter() {
+              Text(this.count.toString())
+                .pageTwoTextStyle()
+            }
+            .onInc(() => this.count++)
+            .onDec(() => this.count--)
           }
-          .onInc(() => this.count++)
-          .onDec(() => this.count--)
-        }
-      }.width('90%')
-      .padding(20)
-      .backgroundColor('#dae8fc')
-      .borderRadius(10)
-    }.width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Center)
+        }.width('90%')
+        .padding(20)
+        .backgroundColor('#dae8fc')
+        .borderRadius(10)
+      }.width('100%')
+      .height('100%')
+      .justifyContent(FlexAlign.Center)
+    }
+    .title('AppStorage 状态共享 Two')
   }
 }
 
@@ -32,4 +34,9 @@ struct AppStoragePageTwo {
 @Extend(Text) function pageTwoTextStyle() {
   .fontSize(25)
   .fontWeight(FontWeight.Bold)
+}
+
+@Builder
+export function AppStoragePageTwoBuilder(): void {
+  AppStoragePageTwo()
 }

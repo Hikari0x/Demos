@@ -15,24 +15,24 @@
 
 - **语言**：ArkTS（.ets）
 - **UI 框架**：ArkUI 声明式范式（V1 `@Component` / V2 `@ComponentV2` 状态管理）
-- **路由**：`@ohos.router` 页面路由 + `main_pages.json` 页面注册
+- **路由**：Navigation + NavPathStack 系统路由表（`router_map.json`），替代已弃用的 `@ohos.router`
 - **网络**：[@ohos/axios](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Faxios) ^2.2.0
 - **构建**：hvigor
 - **测试**：@ohos/hypium + @ohos/hamock
 
 ## 功能模块
 
-| 模块 | 页面路径 | 说明 |
-|---|---|---|
-| 首页 | `pages/Index` | 应用入口，含 PersistentStorage 持久化计数及各示例导航按钮 |
-| 开关灯 | `pages/light/LightPage` | `@State` 状态驱动、Image/Button 基础组件 |
-| 弹球小游戏 | `pages/ballgame/BallGamePage` | 见下文 |
-| 网络请求 | `pages/network/AxiosPage` | axios 发起 HTTP 请求及错误处理 |
-| 页面生命周期 | `pages/lifecycle/LifecyclePageA` / `LifecyclePageB` | `aboutToAppear` / `onPageShow` 等生命周期回调观察 |
-| 路由 — push & replace | `pages/router/RouterPushReplacePage` → `RouterPushReplaceTargetPage` | `router.pushUrl` / `router.replaceUrl` 用法 |
-| 路由 — 返回 | `pages/router/RouterBackFromPage` → `RouterBackToPage` | `router.back` 及页面间返回 |
-| 路由 — 参数传递 | `pages/router/RouterParamsStartPage` → `RouterParamsEndPage` | 页面跳转携带与接收参数 |
-| AppStorage | `pages/storage/AppStoragePageOne` ~ `AppStoragePageThree` | `AppStorage` 跨页面共享应用级状态 |
+| 模块 | 路由名 | 页面路径 | 说明 |
+|---|---|---|---|
+| 首页 | — | `pages/Index` | Navigation 宿主（唯一 `@Entry`），含 PersistentStorage 持久化计数及各示例导航菜单 |
+| 开关灯 | `LightPage` | `pages/light/LightPage` | `@State` 状态驱动、Image/Button 基础组件 |
+| 弹球小游戏 | `BallGamePage` | `pages/ballgame/BallGamePage` | 见下文 |
+| 网络请求 | `AxiosPage` | `pages/network/AxiosPage` | axios 发起 HTTP 请求及错误处理 |
+| 页面生命周期 | `LifecyclePageA` / `LifecyclePageB` | `pages/lifecycle/` | `aboutToAppear` / `onShown` / `onBackPressed` 等生命周期回调观察 |
+| 路由 — push & replace | `RouterPushReplacePage` → `RouterPushReplaceTargetPage` | `pages/router/` | `pushPathByName` / `replacePathByName` 用法 |
+| 路由 — 返回 | `RouterBackFromPage` → `RouterBackToPage` | `pages/router/` | `pop` 及页面间返回 |
+| 路由 — 参数传递 | `RouterParamsStartPage` → `RouterParamsEndPage` | `pages/router/` | 跳转携带与接收参数（`ctx.pathInfo.param`） |
+| AppStorage | `AppStoragePageOne` ~ `AppStoragePageThree` | `pages/storage/` | `AppStorage` 跨页面共享应用级状态 |
 
 ### 弹球小游戏
 
@@ -63,7 +63,8 @@ Demos
 │   │       ├── router/           # 路由示例（push/replace/back/params）
 │   │       └── storage/          # AppStorage 状态共享示例
 │   ├── src/main/resources/
-│   │   ├── base/profile/main_pages.json   # 页面注册表（新增页面需在此登记）
+│   │   ├── base/profile/main_pages.json   # @Entry 页面注册表（仅首页 Index）
+│   │   ├── base/profile/router_map.json   # 系统路由表（NavDestination 页面注册）
 │   │   └── base/media/                    # 图片资源
 │   └── src/ohosTest/             # 单元测试
 ├── build-profile.json5           # 签名、SDK 版本、模块配置
@@ -96,9 +97,11 @@ devecocli run
 
 ## 新增页面步骤
 
-1. 在 `entry/src/main/ets/pages/` 下创建 `.ets` 页面文件（`@Entry` 装饰）；
-2. 在 `entry/src/main/resources/base/profile/main_pages.json` 的 `src` 数组中登记页面路径（不含 `.ets` 后缀）；
-3. 使用 `router.pushUrl({ url: 'pages/xxx/XxxPage' })` 跳转。
+1. 在 `entry/src/main/ets/pages/` 下创建 `.ets` 页面文件：去掉 `@Entry`，`build()` 根节点为 `NavDestination`，并在文件末尾导出 `@Builder export function XxxBuilder(): void { XxxPage() }`；
+2. 在 `entry/src/main/resources/base/profile/router_map.json` 中登记一条：`name`（路由名）、`pageSourceFile`（页面文件路径）、`buildFunction`（Builder 函数名）；
+3. 使用 `this.pathStack.pushPathByName('XxxPage', params)` 跳转；目标页在 `NavDestination().onReady((ctx: NavDestinationContext) => {...})` 中通过 `ctx.pathStack` 取栈、`ctx.pathInfo.param` 取参。
+
+> 说明：仅首页 `pages/Index` 保留 `@Entry` 并在 `main_pages.json` 注册，其余页面均由 Navigation 系统路由表管理。
 
 ## 权限说明
 
