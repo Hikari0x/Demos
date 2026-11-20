@@ -2,7 +2,7 @@
 
 > **用途**：本文档是 Demos 项目的开发记录与交接入口，记录工作背景、已确认的决策、问题清单及解决状态、当前进度与关键技术事实。任何新会话或接手人应先读完本文档再继续工作。
 > **维护约定**：每完成一个阶段性步骤（提交、打 tag、方案变更）后，必须同步更新本文档的「进度快照」与「下一步行动」两节；每批次收尾时同步 CHANGELOG.md。
-> **最后更新**：2026-11-20（v1.2 文档体系优化完成）
+> **最后更新**：2026-11-21（v1.3 功能收敛完成：聚焦弹球小游戏 + 开关灯作业入口）
 
 ---
 
@@ -11,6 +11,7 @@
 - **项目**：HarmonyOS ArkTS/ArkUI 练习示例项目（bundleName: `com.example.demos`），包含路由、生命周期、状态管理、网络请求、弹球小游戏等 Demo。
 - **业主工作流**：练习型项目 —— 通常「AI 生成一遍 → 手写一遍」学习。因此项目里存在刻意重复的页面，属正常现象，**不要**当垃圾代码删除。
 - **改造目标**（业主原话）：改造成**可持续的企业级项目**，方便后续新增东西。
+- **项目定位**（2026-11-21 业主确认转向）：主体 = **弹球小游戏**（业主自己的 AI 扩展应用，主发展方向，纯代码绘制、不导入图片资源）；**开关灯**为老师要求的课程作业，保留入口；其余示例全部移除。
 - **分支**：`main`；**远程**：cnb（业主指定推送目标，2026-11-20 确认）/ gitcode / gitee / github 四个远程；**提交**：业主已授权自动提交，推送走 cnb。
 
 ## 2. 已确认的决策（与业主对齐，勿反复讨论）
@@ -33,8 +34,8 @@
 | 2 ★ | 没有共享层：无 `common/`、`model/`（`DemoMenuItem` 定义在 Index.ets 顶部） | ✅ v1.1 解决：`common/`（components/constants/theme）+ `model/` 建立 |
 | 3 ★ | 样式硬编码：hex 颜色、字号、间距散落各处 | ✅ v1.1 解决：`AppTheme` 主题系统，通用色值全部收敛 |
 | 4 ★ | 路由名为魔法字符串；每页 `onReady` 取栈样板代码 | ✅ v1.1 解决：`RouteName` 常量化（`onReady` 取栈属框架必需，保留） |
-| 5 | UI 与业务耦合：`AxiosPage.ets` 内联 axios 实例，baseURL 硬编码 `http://192.168.1.108:3000` | ⏳ 第二批：`service/network/` HttpClient 封装 |
-| 6 | 文案硬编码：中文标题直接写代码，未用 `zh_CN`/`en_US` 资源 | ⏳ 第二批：文案资源化 |
+| 5 | UI 与业务耦合：`AxiosPage.ets` 内联 axios 实例，baseURL 硬编码 `http://192.168.1.108:3000` | ✅ v1.3 消解：网络示例随功能收敛整体移除，axios 依赖与 INTERNET 权限一并删除 |
+| 6 | 文案硬编码：中文标题直接写代码，未用 `zh_CN`/`en_US` 资源 | ⏳ 范围缩小：仅剩开关灯与游戏文案，随游戏迭代一并处理 |
 | 7 ★ | `count` 存储键冲突：首页 `PersistProp('count')` 与 `AppStoragePageOne` 的 `SetOrCreate('count')` 操作同一键，互相重置 | ✅ v1.1 解决：拆分 `PERSIST_COUNT_KEY`（persistCount）/ `STORAGE_DEMO_COUNT_KEY`（storageDemoCount） |
 
 ## 4. 目标架构（已批准）
@@ -65,10 +66,9 @@ entry/src/main/ets/
 
 全部 7 步已于 2026-11-20 完成：v1.0 基线提交 → common/model 分层 → Index.ets 重构 → 全部页面常量化/主题化 → check + build 通过 → 文档 → v1.1 提交 + tag。详见 CHANGELOG [1.1]。
 
-### 第二批（待启动）
-- `service/network/`：HttpClient 封装 axios（实例只建一次、baseURL 可配置、统一错误处理），API 按域分文件（如 `api/UserApi.ets`），页面只调 API 函数。
-- 文案资源化：标题进 `$string`。
-- 评估 common 拆 HAR。
+### 第二批（已被 v1.3 转向取代）
+
+原计划（service/network 封装、文案资源化、拆 HAR）随 v1.3 功能收敛作废：网络示例整体移除。新方向见第 9 节「弹球游戏发展路线」。
 
 ## 6. 进度快照
 
@@ -83,6 +83,7 @@ entry/src/main/ets/
 - [x] README / CHANGELOG / 架构文档（架构分层并入 README，CHANGELOG.md 记录 v1.0 / v1.1）
 - [x] v1.1 提交 + tag + 本文档进度同步
 - [x] v1.2 文档体系优化（README 新增文档导航/版本策略/开发工作流/标准页面模板/开发约定；CHANGELOG 补版本策略；本文档问题清单状态化、计划归档）+ 提交 + tag + 推送 cnb
+- [x] v1.3 功能收敛（2026-11-21 业主确认主体 = 弹球游戏 + 开关灯作业入口）：移除 12 个无关示例页面、首页持久化计数器、axios 依赖与 INTERNET 权限；AppScope 版本对齐（1.3.0）；check/build 通过
 
 ## 7. 关键技术事实（读码结论，接手必读）
 
@@ -105,8 +106,13 @@ entry/src/main/ets/
 
 ## 9. 下一步行动
 
-第一批（v1.1）与文档优化批次（v1.2）已完成。待业主启动第二批时继续：
+v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）已完成，项目已转向**弹球游戏发展方向**：
 
-- `service/network/`：HttpClient 封装 axios（实例只建一次、baseURL 可配置、统一错误处理），API 按域分文件（如 `api/UserApi.ets`），页面只调 API 函数（解决问题清单 #5）；
-- 文案资源化：标题进 `$string`（`zh_CN` / `en_US`）（解决问题清单 #6）；
-- 评估 common 拆 HAR。
+- **弹球游戏发展路线（无图片资源、纯代码绘制）**：
+  1. 视觉：Shape 体系（Circle/Polygon/Path）+ 三种渐变（linear/radial/sweep）+ shadow 辉光 + 纯代码粒子系统（拖尾残影、碰撞爆裂）；实体增多后改 Canvas 逐帧自绘；
+  2. UI 图标：SymbolGlyph 系统图标库（`sys.symbol.*`，系统内置、非图片资源）；
+  3. 打击感：`@ohos.vibrator` 震动反馈 + `animateTo` 屏幕震动 / 缩放脉冲；
+  4. 玩法：从「碰撞计数」升级为有目标玩法（钉板 Peggle / 砖块 Breakout / Plinko 落球，任选其一起步），难度曲线 + combo 连击 + 最高分持久化（Preferences）；
+  5. 架构：游戏状态机（菜单 / 进行中 / 暂停 / 结算）、固定时间步长物理、游戏常量收敛 `common/constants`；
+  6. 逐版本迭代，每版交付一个可感知的玩法 / 视觉增量。
+- 文案资源化（问题清单 #6）：随游戏重构一并处理。

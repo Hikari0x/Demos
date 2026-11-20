@@ -1,6 +1,6 @@
 # Demos — HarmonyOS 学习示例项目
 
-一个基于 ArkTS / ArkUI 的 HarmonyOS 应用示例项目，涵盖路由导航、页面生命周期、状态管理、网络请求等常见开发场景，并包含一个完整的弹球小游戏示例。项目按可持续迭代的企业级工程结构组织，新功能接入只改配置与数据源，不动核心代码。
+一个基于 ArkTS / ArkUI 的 HarmonyOS 应用项目，主体是**弹球小游戏**（主发展方向，纯代码绘制、不导入图片资源），并保留**开关灯**示例作为课程作业入口。项目按可持续迭代的企业级工程结构组织，新功能接入只改配置与数据源，不动核心代码。
 
 ## 文档导航
 
@@ -12,7 +12,7 @@
 
 ## 版本策略
 
-版本号采用 **1.x 顺延**：每个开发批次或里程碑递增 0.1（`1.0 → 1.1 → 1.2 …`），每个版本对应一个 git tag，文档优化等无代码变更的批次同样占用版本号。各版本内容详见 [CHANGELOG.md](CHANGELOG.md)。
+版本号采用 **1.x 顺延**：每个开发批次或里程碑递增 0.1（`1.0 → 1.1 → 1.2 …`），每个版本对应一个 git tag，文档优化等无代码变更的批次同样占用版本号。自 v1.3 起，`AppScope/app.json5` 的 `versionName` / `versionCode` 随版本同步更新。各版本内容详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 环境要求
 
@@ -28,7 +28,6 @@
 - **语言**：ArkTS（.ets）
 - **UI 框架**：ArkUI 声明式范式（V1 `@Component` / V2 `@ComponentV2` 状态管理）
 - **路由**：Navigation + NavPathStack 系统路由表（`router_map.json`），替代已弃用的 `@ohos.router`；路由名统一收敛到 `RouteName` 常量
-- **网络**：[@ohos/axios](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Faxios) ^2.2.0
 - **构建**：hvigor
 - **测试**：@ohos/hypium + @ohos/hamock
 
@@ -36,26 +35,21 @@
 
 | 模块 | 路由名 | 页面路径 | 说明 |
 |---|---|---|---|
-| 首页 | — | `pages/Index` | Navigation 宿主（唯一 `@Entry`），含 PersistentStorage 持久化计数及各示例导航菜单 |
-| 开关灯 | `LightPage` | `pages/light/LightPage` | `@State` 状态驱动、Image/Button 基础组件 |
-| 弹球小游戏 | `BallGamePage` | `pages/ballgame/BallGamePage` | 见下文 |
-| 网络请求 | `AxiosPage` | `pages/network/AxiosPage` | axios 发起 HTTP 请求及错误处理 |
-| 页面生命周期 | `LifecyclePageA` / `LifecyclePageB` | `pages/lifecycle/` | `aboutToAppear` / `onShown` / `onBackPressed` 等生命周期回调观察 |
-| 路由 — push & replace | `RouterPushReplacePage` → `RouterPushReplaceTargetPage` | `pages/router/` | `pushPathByName` / `replacePathByName` 用法 |
-| 路由 — 返回 | `RouterBackFromPage` → `RouterBackToPage` | `pages/router/` | `pop` 及页面间返回 |
-| 路由 — 参数传递 | `RouterParamsStartPage` → `RouterParamsEndPage` | `pages/router/` | 跳转携带与接收参数（`ctx.pathInfo.param`） |
-| AppStorage | `AppStoragePageOne` ~ `AppStoragePageThree` | `pages/storage/` | `AppStorage` 跨页面共享应用级状态 |
+| 首页 | — | `pages/Index` | Navigation 宿主（唯一 `@Entry`），双入口启动器（开关灯 / 弹球游戏） |
+| 开关灯 | `LightPage` | `pages/light/LightPage` | 课程作业：`@State` 状态驱动、Image/Button 基础组件 |
+| 弹球小游戏 | `BallGamePage` | `pages/ballgame/BallGamePage` | 项目主体与发展方向，见下文 |
 
 ### 弹球小游戏
 
 - 点击「发球」，白球从底部中央出口以随机角度射出；
-- 球撞击四周边界反弹并计入碰撞数；
-- 球回到底部中央出口时消失，全部消失即本轮结束；
+- 球撞击四边界反弹并计入碰撞数；球回到底部中央出口时消失，全部消失即本轮结束；
 - 屏幕中央实时显示**累计碰撞总数**与**本轮碰撞数**（总数跨轮累计）；
 - 「+1 球」最多同时 8 个球，球与球碰撞后随机弹开，同样计分；
 - 右上角「关灯」：场景变暗、球体变黑并保留微光描边，可随时切换。
 
 实现要点：`@ComponentV2` + `@ObservedV2`/`@Trace` 驱动球体位置刷新，`setInterval` 16ms 定时器驱动物理循环（碰撞检测、边界反弹、出口回收）。
+
+**发展方向**（v1.3 确立）：**纯代码绘制、不导入任何图片资源** —— 全部视觉由 ArkUI 图形能力（Shape 体系、渐变、阴影、粒子）实现；玩法从「碰撞计数」向有目标的关卡制演进。路线图见 [docs/HANDOVER.md](docs/HANDOVER.md)。
 
 ## 架构分层
 
@@ -86,14 +80,10 @@ Demos
 │   │   ├── entryability/         # EntryAbility 入口
 │   │   ├── common/               # 共享层（组件/常量/主题）
 │   │   ├── model/                # 数据层（菜单模型与单一数据源）
-│   │   └── pages/                # 全部页面，按功能域分目录
-│   │       ├── Index.ets         # 首页（应用入口）
-│   │       ├── ballgame/         # 弹球小游戏
-│   │       ├── light/            # 开关灯示例
-│   │       ├── lifecycle/        # 页面生命周期示例
-│   │       ├── network/          # 网络请求示例（axios）
-│   │       ├── router/           # 路由示例（push/replace/back/params）
-│   │       └── storage/          # AppStorage 状态共享示例
+│   │   └── pages/                # 页面
+│   │       ├── Index.ets         # 首页（应用入口、双入口启动器）
+│   │       ├── ballgame/         # 弹球小游戏（项目主体）
+│   │       └── light/            # 开关灯（课程作业）
 │   ├── src/main/resources/
 │   │   ├── base/profile/main_pages.json   # @Entry 页面注册表（仅首页 Index）
 │   │   ├── base/profile/router_map.json   # 系统路由表（NavDestination 页面注册）
@@ -191,11 +181,7 @@ export function XxxPageBuilder(): void {
 
 ## 权限说明
 
-| 权限 | 用途 |
-|---|---|
-| `ohos.permission.INTERNET` | 网络请求示例（axios）访问网络 |
-
-已在 `entry/src/main/module.json5` 的 `requestPermissions` 中声明。
+应用未申请任何敏感权限（v1.3 移除网络示例后，`requestPermissions` 已清空）。
 
 ## 测试
 

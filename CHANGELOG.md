@@ -2,7 +2,25 @@
 
 本项目所有显著变更均记录在此文件中。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-**版本策略**：采用 **1.x 顺延** —— 每个开发批次或里程碑递增 0.1（`1.0 → 1.1 → 1.2 …`），每个版本对应一个 git tag；文档优化等无代码变更的批次同样占用版本号。
+**版本策略**：采用 **1.x 顺延** —— 每个开发批次或里程碑递增 0.1（`1.0 → 1.1 → 1.2 …`），每个版本对应一个 git tag；文档优化等无代码变更的批次同样占用版本号；自本版起 `AppScope/app.json5` 的 `versionName` / `versionCode` 随版本同步更新。
+
+## [1.3] - 2026-11-21
+
+功能收敛：确立项目主体（弹球小游戏 + 开关灯作业入口），移除全部无关示例。
+
+### 移除
+
+- **12 个示例页面**：页面生命周期（`LifecyclePageA/B`）、路由示例（push/replace、返回、参数传递共 6 页）、AppStorage 状态共享（3 页）、网络请求（`AxiosPage`）；
+- **首页持久化计数器**（PersistentStorage 演示，含 `AppConstants` 常量类）；
+- **@ohos/axios 依赖** 与 **`ohos.permission.INTERNET`** 权限声明；
+- 未使用图片资源 `icon_back.png`。
+
+### 变更
+
+- 首页简化为双入口启动器（开关灯 / 弹球游戏）；
+- 路由表（`router_map.json`）、`RouteName`、`DemoConfig` 同步收敛至 2 条路由；
+- `AppScope/app.json5` 版本号与 git 版本策略对齐：`versionName` 1.0.0 → **1.3.0**，`versionCode` 1000000 → 1030000（此后每版同步）；
+- **确立弹球游戏发展方向**：纯代码绘制、不导入图片资源，玩法向有目标的关卡制演进（路线图见 `docs/HANDOVER.md`）。
 
 ## [1.2] - 2026-11-20
 
