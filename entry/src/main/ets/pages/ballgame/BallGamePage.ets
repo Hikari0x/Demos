@@ -1,3 +1,5 @@
+import { AppTheme } from '../../common/theme/AppTheme'
+
 const BALL_RADIUS: number = 12
 const BALL_SPEED: number = 8
 const MAX_BALLS: number = 8
@@ -204,7 +206,7 @@ struct BallGamePage {
             Text(`${this.totalCount}`)
               .fontSize(64)
               .fontWeight(FontWeight.Bold)
-              .fontColor(this.lightsOn ? '#1F2937' : '#FFFFFF')
+              .fontColor(this.lightsOn ? AppTheme.TEXT_PRIMARY : '#FFFFFF')
             Text(`本轮 ${this.roundCount}`)
               .fontSize(16)
               .fontColor(this.lightsOn ? '#80000000' : '#80FFFFFF')
@@ -212,7 +214,7 @@ struct BallGamePage {
               Text('本轮结束')
                 .fontSize(20)
                 .fontWeight(FontWeight.Medium)
-                .fontColor(this.lightsOn ? '#FF9500' : '#FFB84D')
+                .fontColor(this.lightsOn ? AppTheme.COLOR_PRIMARY : '#FFB84D')
                 .margin({ top: 8 })
             }
           }
@@ -270,7 +272,7 @@ struct BallGamePage {
             .width(110)
             .height(44)
             .fontSize(16)
-            .backgroundColor('#FF9500')
+            .backgroundColor(AppTheme.COLOR_PRIMARY)
             .enabled(!this.isPlaying)
             .opacity(!this.isPlaying ? 1 : 0.5)
             .onClick(() => {
@@ -281,7 +283,7 @@ struct BallGamePage {
             .width(110)
             .height(44)
             .fontSize(16)
-            .backgroundColor('#409EFF')
+            .backgroundColor(AppTheme.COLOR_INFO)
             .enabled(this.isPlaying && this.balls.length < MAX_BALLS)
             .opacity(this.isPlaying && this.balls.length < MAX_BALLS ? 1 : 0.5)
             .onClick(() => {

@@ -1,3 +1,5 @@
+import { RouteName } from '../../common/constants/RouteName'
+
 @Component
 struct RouterPushReplacePage {
   pathStack: NavPathStack = new NavPathStack()
@@ -12,11 +14,11 @@ struct RouterPushReplacePage {
         Row({ space: 50 }) {
           Button('push')
             .onClick(() => {
-              this.pathStack.pushPathByName('RouterPushReplaceTargetPage', null)
+              this.pathStack.pushPathByName(RouteName.ROUTER_PUSH_REPLACE_TARGET_PAGE, null)
             })
           Button('replace')
             .onClick(() => {
-              this.pathStack.replacePathByName('RouterPushReplaceTargetPage', null)
+              this.pathStack.replacePathByName(RouteName.ROUTER_PUSH_REPLACE_TARGET_PAGE, null)
             })
         }
       }.width('100%')

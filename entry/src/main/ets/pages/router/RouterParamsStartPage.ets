@@ -1,3 +1,5 @@
+import { RouteName } from '../../common/constants/RouteName'
+
 interface RouterPushParams {
   id: number
   name: string
@@ -23,7 +25,7 @@ struct RouterParamsStartPage {
                 name: 'zhangsan',
                 age: '20'
               }
-              this.pathStack.pushPathByName('RouterParamsEndPage', params)
+              this.pathStack.pushPathByName(RouteName.ROUTER_PARAMS_END_PAGE, params)
             })
         }
       }.width('100%')

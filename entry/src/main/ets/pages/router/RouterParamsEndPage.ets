@@ -1,3 +1,5 @@
+import { AppTheme } from '../../common/theme/AppTheme'
+
 interface RouterParams {
   id: number
   name: string
@@ -17,7 +19,7 @@ struct RouterParamsEndPage {
 
         Text(this.receivedName === '' ? '未收到参数' : `收到参数 name: ${this.receivedName}`)
           .fontSize(20)
-          .fontColor('#409EFF')
+          .fontColor(AppTheme.COLOR_INFO)
 
         Blank()
         Button('打印参数')

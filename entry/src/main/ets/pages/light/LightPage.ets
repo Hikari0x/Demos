@@ -1,3 +1,5 @@
+import { AppTheme } from '../../common/theme/AppTheme'
+
 @Component
 struct LightPage {
   @State isOn: boolean = false
@@ -8,7 +10,7 @@ struct LightPage {
         Text(this.isOn ? '灯已开启' : '灯已关闭')
           .fontSize(26)
           .fontWeight(FontWeight.Bold)
-          .fontColor(this.isOn ? '#FF9500' : '#999999')
+          .fontColor(this.isOn ? AppTheme.COLOR_PRIMARY : AppTheme.TEXT_DISABLED)
 
         if (this.isOn) {
           Image($r('app.media.img_light'))

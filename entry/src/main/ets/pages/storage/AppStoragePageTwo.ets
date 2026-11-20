@@ -1,6 +1,8 @@
+import { AppConstants } from '../../common/constants/AppConstants'
+
 @Component
 struct AppStoragePageTwo {
-  @StorageLink('count') count: number = 0;
+  @StorageLink(AppConstants.STORAGE_DEMO_COUNT_KEY) count: number = 0;
 
   build() {
     NavDestination() {
@@ -9,7 +11,7 @@ struct AppStoragePageTwo {
           Text('AppStoragePageTwo(Link)')
             .pageTwoTextStyle()
           Row({ space: 20 }) {
-            Text('count')
+            Text(AppConstants.STORAGE_DEMO_COUNT_KEY)
               .pageTwoTextStyle()
             Counter() {
               Text(this.count.toString())

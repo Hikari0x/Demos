@@ -1,3 +1,5 @@
+import { RouteName } from '../../common/constants/RouteName'
+
 @Component
 struct RouterBackFromPage {
   pathStack: NavPathStack = new NavPathStack()
@@ -12,11 +14,11 @@ struct RouterBackFromPage {
         Row({ space: 50 }) {
           Button('push')
             .onClick(() => {
-              this.pathStack.pushPathByName('RouterBackToPage', null)
+              this.pathStack.pushPathByName(RouteName.ROUTER_BACK_TO_PAGE, null)
             })
           Button('replace')
             .onClick(() => {
-              this.pathStack.replacePathByName('RouterBackToPage', null)
+              this.pathStack.replacePathByName(RouteName.ROUTER_BACK_TO_PAGE, null)
             })
         }
       }.width('100%')

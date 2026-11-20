@@ -1,8 +1,11 @@
-AppStorage.SetOrCreate('count', 0)
+import { AppConstants } from '../../common/constants/AppConstants'
+import { RouteName } from '../../common/constants/RouteName'
+
+AppStorage.SetOrCreate(AppConstants.STORAGE_DEMO_COUNT_KEY, 0)
 
 @Component
 struct AppStoragePageOne {
-  @StorageLink('count') count: number = 0;
+  @StorageLink(AppConstants.STORAGE_DEMO_COUNT_KEY) count: number = 0;
   pathStack: NavPathStack = new NavPathStack()
 
   build() {
@@ -12,7 +15,7 @@ struct AppStoragePageOne {
           Text('AppStoragePageOne(Link)')
             .pageOneTextStyle()
           Row({ space: 20 }) {
-            Text('count')
+            Text(AppConstants.STORAGE_DEMO_COUNT_KEY)
               .pageOneTextStyle()
             Counter() {
               Text(this.count.toString())
@@ -31,13 +34,13 @@ struct AppStoragePageOne {
             .backgroundColor('#dae8fc')
             .fontColor(Color.Black)
             .onClick(() => {
-              this.pathStack.pushPathByName('AppStoragePageTwo', null)
+              this.pathStack.pushPathByName(RouteName.APP_STORAGE_PAGE_TWO, null)
             })
           Button('PageThree')
             .backgroundColor('#d5e8d4')
             .fontColor(Color.Black)
             .onClick(() => {
-              this.pathStack.pushPathByName('AppStoragePageThree', null)
+              this.pathStack.pushPathByName(RouteName.APP_STORAGE_PAGE_THREE, null)
             })
 
         }

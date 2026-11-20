@@ -1,3 +1,5 @@
+import { RouteName } from '../../common/constants/RouteName'
+
 @Component
 struct LifecyclePageA {
   @State flag: boolean = true;
@@ -31,12 +33,12 @@ struct LifecyclePageA {
         Row({ space: 50 }) {
           Button('下一页(push)')
             .onClick(() => {
-              this.pathStack.pushPathByName('LifecyclePageB', null)
+              this.pathStack.pushPathByName(RouteName.LIFECYCLE_PAGE_B, null)
             })
 
           Button('下一页(replace)')
             .onClick(() => {
-              this.pathStack.replacePathByName('LifecyclePageB', null)
+              this.pathStack.replacePathByName(RouteName.LIFECYCLE_PAGE_B, null)
             })
         }
 

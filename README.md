@@ -15,10 +15,26 @@
 
 - **语言**：ArkTS（.ets）
 - **UI 框架**：ArkUI 声明式范式（V1 `@Component` / V2 `@ComponentV2` 状态管理）
-- **路由**：Navigation + NavPathStack 系统路由表（`router_map.json`），替代已弃用的 `@ohos.router`
+- **路由**：Navigation + NavPathStack 系统路由表（`router_map.json`），替代已弃用的 `@ohos.router`；路由名统一收敛到 `RouteName` 常量
 - **网络**：[@ohos/axios](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Faxios) ^2.2.0
 - **构建**：hvigor
 - **测试**：@ohos/hypium + @ohos/hamock
+
+## 架构分层
+
+```
+entry/src/main/ets/
+├── common/                 # 共享层
+│   ├── components/         # 通用组件（DemoCard 菜单卡片）
+│   ├── constants/          # 常量（AppConstants 存储 key、RouteName 路由名）
+│   └── theme/              # 主题（AppTheme：颜色/字号/间距，唯一取色来源）
+├── model/                  # 数据层
+│   ├── DemoMenuItem.ets    # 菜单项模型
+│   └── DemoConfig.ets      # 菜单单一数据源（新增 Demo 只改这里 + router_map）
+└── pages/                  # 页面，按功能域分目录
+```
+
+关键机制：`RouteName` 常量 + `DemoConfig` 单一数据源。`router_map.json` 为 JSON 无法引用常量、保持手写，但路由名字符串与 `RouteName` 一一对应；`DemoConfig` 引用 `RouteName`，消除不同步风险。
 
 ## 功能模块
 
@@ -51,9 +67,13 @@
 Demos
 ├── AppScope/                     # 应用级配置与资源
 │   └── app.json5                 # bundleName: com.example.demos
+├── docs/
+│   └── HANDOVER.md               # 工作交接文档（背景/决策/计划/技术事实）
 ├── entry/                        # 主模块（唯一 HAP 模块）
 │   ├── src/main/ets/
 │   │   ├── entryability/         # EntryAbility 入口
+│   │   ├── common/               # 共享层（组件/常量/主题）
+│   │   ├── model/                # 数据层（菜单模型与单一数据源）
 │   │   └── pages/                # 全部页面，按功能域分目录
 │   │       ├── Index.ets         # 首页（应用入口）
 │   │       ├── ballgame/         # 弹球小游戏
@@ -69,6 +89,7 @@ Demos
 │   └── src/ohosTest/             # 单元测试
 ├── build-profile.json5           # 签名、SDK 版本、模块配置
 ├── oh-package.json5              # 依赖（@ohos/axios 等）
+├── CHANGELOG.md                  # 更新日志（按版本记录）
 └── hvigorfile.ts                 # 构建脚本入口
 ```
 
@@ -97,11 +118,13 @@ devecocli run
 
 ## 新增页面步骤
 
-1. 在 `entry/src/main/ets/pages/` 下创建 `.ets` 页面文件：去掉 `@Entry`，`build()` 根节点为 `NavDestination`，并在文件末尾导出 `@Builder export function XxxBuilder(): void { XxxPage() }`；
-2. 在 `entry/src/main/resources/base/profile/router_map.json` 中登记一条：`name`（路由名）、`pageSourceFile`（页面文件路径）、`buildFunction`（Builder 函数名）；
-3. 使用 `this.pathStack.pushPathByName('XxxPage', params)` 跳转；目标页在 `NavDestination().onReady((ctx: NavDestinationContext) => {...})` 中通过 `ctx.pathStack` 取栈、`ctx.pathInfo.param` 取参。
+1. 在 `entry/src/main/ets/pages/` 下按功能域建目录并创建 `.ets` 页面文件：去掉 `@Entry`，`build()` 根节点为 `NavDestination`，并在文件末尾导出 `@Builder export function XxxBuilder(): void { XxxPage() }`；
+2. 在 `entry/src/main/resources/base/profile/router_map.json` 中登记一条：`name`（路由名，与 `RouteName` 常量保持一致）、`pageSourceFile`（页面文件路径）、`buildFunction`（Builder 函数名）；
+3. 在 `entry/src/main/ets/common/constants/RouteName.ets` 中新增对应路由名常量；
+4. 在 `entry/src/main/ets/model/DemoConfig.ets` 的 `MENU_ITEMS` 中追加一条菜单项（引用 `RouteName` 常量）—— **不需要改 `Index.ets`**；
+5. 目标页在 `NavDestination().onReady((ctx: NavDestinationContext) => {...})` 中通过 `ctx.pathStack` 取栈、`ctx.pathInfo.param` 取参。
 
-> 说明：仅首页 `pages/Index` 保留 `@Entry` 并在 `main_pages.json` 注册，其余页面均由 Navigation 系统路由表管理。
+> 说明：仅首页 `pages/Index` 保留 `@Entry` 并在 `main_pages.json` 注册，其余页面均由 Navigation 系统路由表管理；`Index.ets` 只负责读取 `DemoConfig` 渲染菜单。
 
 ## 权限说明
 

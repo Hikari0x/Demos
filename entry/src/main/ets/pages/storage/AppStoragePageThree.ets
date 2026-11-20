@@ -1,6 +1,8 @@
+import { AppConstants } from '../../common/constants/AppConstants'
+
 @Component
 struct AppStoragePageThree {
-  @StorageProp('count') count: number = 0;
+  @StorageProp(AppConstants.STORAGE_DEMO_COUNT_KEY) count: number = 0;
 
   build() {
     NavDestination() {
@@ -9,7 +11,7 @@ struct AppStoragePageThree {
           Text('AppStoragePageThree(Prop)')
             .pageThreeTextStyle()
           Row({ space: 20 }) {
-            Text('count')
+            Text(AppConstants.STORAGE_DEMO_COUNT_KEY)
               .pageThreeTextStyle()
             Counter() {
               Text(this.count.toString())
