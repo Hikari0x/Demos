@@ -4,6 +4,17 @@
 
 **版本策略**：采用 **1.x 顺延** —— 每个开发批次或里程碑递增 0.1（`1.0 → 1.1 → 1.2 …`），每个版本对应一个 git tag；文档优化等无代码变更的批次同样占用版本号；自本版起 `AppScope/app.json5` 的 `versionName` / `versionCode` 随版本同步更新。
 
+## [1.6] - 2026-11-21
+
+确立项目初始结构规范：工程文件夹与 `docs/` 文档包按项目类型统一命名。
+
+### 变更
+
+- **目录命名规范确立**（业主 2026-11-21 指令）：根目录工程文件夹 —— 前端 `web/`、后端 `server/`、鸿蒙移动端 `harmony/`；`docs/` 文档包下按同规范分同名文件夹 —— `docs/web/`、`docs/server/`、`docs/harmony/`（各项目架构与设计文档放 `docs/<项目名>/`，与工程文件夹一一对应）；
+- `docs/architecture.md` 迁移至 **`docs/harmony/architecture.md`**（git rename 保留历史），内部相对链接与目录规范表格同步更新；
+- README 文档导航 / 目录结构、HANDOVER 决策表与进度快照同步新路径；
+- `AppScope/app.json5`：versionName 1.5.0 → **1.6.0**，versionCode 1050000 → 1060000。
+
 ## [1.5] - 2026-11-21
 
 移动端目录更名 `mobile/` → `harmony/`，并修复 DevEco Studio 打开工程识别问题。

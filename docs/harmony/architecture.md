@@ -1,21 +1,30 @@
 # 架构说明（architecture）
 
-> 本文档描述 Demos 仓库的目录规范与 harmony/ 工程的内部架构。版本路线见 [CHANGELOG.md](../CHANGELOG.md)，开发记录与决策见 [HANDOVER.md](../HANDOVER.md)。
+> 本文档描述 Demos 仓库的目录规范与 harmony/ 工程的内部架构。版本路线见 [CHANGELOG.md](../../CHANGELOG.md)，开发记录与决策见 [HANDOVER.md](../../HANDOVER.md)。
 
-## 1. 仓库结构（v1.4 对齐 mark-reading 目录规范；v1.5 起 `mobile/` 更名 `harmony/`）
+## 1. 仓库结构（v1.4 对齐 mark-reading 目录规范；v1.5 起 `mobile/` 更名 `harmony/`；v1.6 确立工程与文档目录命名规范）
 
 ```
 Demos/
-├── harmony/         HarmonyOS 工程（整体：AppScope / entry / hvigor 构建体系）
-├── docs/            架构与设计文档（本文件）
+├── harmony/         鸿蒙移动端工程（整体：AppScope / entry / hvigor 构建体系）
+├── docs/            文档包（按项目分同名子目录）
+│   └── harmony/     鸿蒙移动端文档（本文件）
 ├── README.md        项目说明文档
 ├── CHANGELOG.md     变更记录文档（按 1.x 版本记录）
 ├── HANDOVER.md      开发记录 / 交接文档（决策、进度、技术事实）
 └── .gitignore       根级通用忽略规则（HarmonyOS 专用规则在 harmony/.gitignore）
 ```
 
-- 三份核心文档放仓库根级，平台工程独立子目录，职责一目了然；
-- 若未来出现 Web / Server 端，按同规范新增 `web/`、`server/` 目录；
+### 目录命名规范（2026-11-21 业主确立）
+
+| 项目类型 | 根目录工程文件夹 | docs/ 文档文件夹 |
+|---|---|---|
+| 前端项目 | `web/` | `docs/web/` |
+| 后端项目 | `server/` | `docs/server/` |
+| 鸿蒙移动端项目 | `harmony/` | `docs/harmony/` |
+
+- 三份核心文档（README / CHANGELOG / HANDOVER）固定放仓库根级；
+- 各项目架构与设计文档放 `docs/<项目名>/`，与根目录工程文件夹同名一一对应；
 - `harmony/` 内保留原 HarmonyOS 专用 `.gitignore`（oh_modules / build / .hvigor 等）。
 
 ## 2. harmony/ 工程架构

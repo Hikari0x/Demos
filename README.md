@@ -9,7 +9,7 @@
 | [README.md](README.md) | 项目说明文档（本文件）：项目是什么、怎么跑起来、怎么扩展 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录文档：按版本记录所有显著变更 |
 | [HANDOVER.md](HANDOVER.md) | 开发记录文档：改造背景、已确认决策、实施计划与关键技术事实 |
-| [docs/architecture.md](docs/architecture.md) | 架构说明：仓库目录规范与 harmony/ 工程内部架构 |
+| [docs/harmony/architecture.md](docs/harmony/architecture.md) | 架构说明：仓库目录规范（工程与 docs 文档文件夹按 web / server / harmony 命名）与 harmony/ 工程内部架构 |
 
 ## 版本策略
 
@@ -70,7 +70,7 @@ entry/src/main/ets/
 
 ## 目录结构
 
-仓库根级文档 + 平台工程子目录（v1.4 起对齐 mark-reading 目录规范，v1.5 起 `mobile/` 更名为 `harmony/`，详见 [docs/architecture.md](docs/architecture.md)）：
+仓库根级文档 + 平台工程子目录（v1.4 起对齐 mark-reading 目录规范，v1.5 起 `mobile/` 更名为 `harmony/`，v1.6 确立工程与 docs 文档文件夹按 web / server / harmony 统一命名，详见 [docs/harmony/architecture.md](docs/harmony/architecture.md)）：
 
 ```
 Demos
@@ -86,7 +86,8 @@ Demos
 │   ├── oh-package.json5           # 依赖
 │   └── hvigorfile.ts              # 构建脚本入口
 ├── docs/
-│   └── architecture.md            # 架构说明
+│   └── harmony/
+│       └── architecture.md        # 架构说明（docs 文档包按项目分同名子目录：web / server / harmony）
 ├── README.md                      # 项目说明文档（本文件）
 ├── CHANGELOG.md                   # 变更记录文档
 ├── HANDOVER.md                    # 开发记录文档

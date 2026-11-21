@@ -2,7 +2,7 @@
 
 > **用途**：本文档是 Demos 项目的开发记录与交接入口，记录工作背景、已确认的决策、问题清单及解决状态、当前进度与关键技术事实。任何新会话或接手人应先读完本文档再继续工作。
 > **维护约定**：每完成一个阶段性步骤（提交、打 tag、方案变更）后，必须同步更新本文档的「进度快照」与「下一步行动」两节；每批次收尾时同步 CHANGELOG.md。
-> **最后更新**：2026-11-21（v1.5：`mobile/` 更名 `harmony/` + 修复 DevEco Studio 打开工程识别问题，已推送 cnb，下步 v1.6 弹球游戏迭代）
+> **最后更新**：2026-11-21（v1.6：确立目录命名规范 —— 工程文件夹 web / server / harmony + docs 文档包同名子目录，architecture.md 迁入 docs/harmony/，已推送 cnb，下步 v1.7 弹球游戏迭代）
 
 ---
 
@@ -25,7 +25,7 @@
 | 推送远程 | cnb（业主 2026-11-20 指定：「remote 里有 cnb 的仓库列表，直接推送就可以了」） |
 | 文档 | README（项目说明）+ CHANGELOG（变更记录）+ 本文件（开发记录），三份每批次同步 |
 | 模块形态 | 第一批仍单模块（entry）；common 稳定后再评估拆 HAR（第二批之后） |
-| 目录规范（2026-11-21） | 对齐 mark-reading：根级 README/CHANGELOG/HANDOVER + docs/architecture.md；HarmonyOS 工程整体在独立子目录（v1.5 起由 `mobile/` 更名为 `harmony/`，业主 2026-11-21 指令）；根级 .gitignore 通用规则 + `harmony/.gitignore` 专用规则；未来 Web/Server 端按同规范加 `web/`、`server/` 目录 |
+| 目录命名规范（2026-11-21） | 根目录工程文件夹：前端 `web/`、后端 `server/`、鸿蒙移动端 `harmony/`；`docs/` 文档包下按同规范分同名文件夹：`docs/web/`、`docs/server/`、`docs/harmony/`（各项目架构与设计文档放 `docs/<项目名>/`，与工程文件夹一一对应） |
 
 ## 3. 问题清单（★ = 第一批项，已于 v1.1 解决；其余为第二批待办）
 
@@ -87,6 +87,7 @@ entry/src/main/ets/
 - [x] v1.3 功能收敛（2026-11-21 业主确认主体 = 弹球游戏 + 开关灯作业入口）：移除 12 个无关示例页面、首页持久化计数器、axios 依赖与 INTERNET 权限；AppScope 版本对齐（1.3.0）；check/build 通过
 - [x] v1.4 目录规范对齐（参考 mark-reading）：HarmonyOS 工程整体迁入 `mobile/`（git rename 保留历史）；HANDOVER.md 移至根级；.gitignore 拆分为根级通用 + mobile/ 专用；新增 `docs/architecture.md`；AppScope 版本 1.4.0；mobile/ 内构建验证通过
 - [x] v1.5 移动端目录更名（2026-11-21 业主指令）：`mobile/` → `harmony/`（git rename 保留历史）+ 修复 DevEco Studio 打开工程识别问题（清理仓库根目录残留的旧 `.idea/` 缓存；文档显式标注 DevEco 需打开 `harmony/` 子目录、直接打开根目录会提示「无法识别鸿蒙工程」）；README / architecture / HANDOVER 全部引用同步；AppScope 版本 1.5.0；harmony/ 内构建验证通过
+- [x] v1.6 目录命名规范确立（2026-11-21 业主指令）：根目录工程文件夹 web / server / harmony + `docs/` 文档包同名子目录；`docs/architecture.md` 迁入 `docs/harmony/architecture.md`（git rename 保留历史），内部相对链接同步；README / HANDOVER 引用路径同步；AppScope 版本 1.6.0；harmony/ 内构建验证通过
 
 ## 7. 关键技术事实（读码结论，接手必读）
 
@@ -109,7 +110,7 @@ entry/src/main/ets/
 
 ## 9. 下一步行动
 
-v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4（目录规范对齐）/ v1.5（`mobile/` 更名 `harmony/` + DevEco 打开工程修复）均已完成并推送 cnb（最新 tag `v1.5`）。项目已转向**弹球游戏发展方向**：
+v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4（目录规范对齐）/ v1.5（`mobile/` 更名 `harmony/` + DevEco 打开工程修复）/ v1.6（目录命名规范确立 + architecture.md 迁入 docs/harmony/）均已完成并推送 cnb（最新 tag `v1.6`）。项目已转向**弹球游戏发展方向**：
 
 - **弹球游戏发展路线（无图片资源、纯代码绘制）**：
   1. 视觉：Shape 体系（Circle/Polygon/Path）+ 三种渐变（linear/radial/sweep）+ shadow 辉光 + 纯代码粒子系统（拖尾残影、碰撞爆裂）；实体增多后改 Canvas 逐帧自绘；
@@ -119,4 +120,4 @@ v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4�
   5. 架构：游戏状态机（菜单 / 进行中 / 暂停 / 结算）、固定时间步长物理、游戏常量收敛 `common/constants`；
   6. 逐版本迭代，每版交付一个可感知的玩法 / 视觉增量。
 - 文案资源化（问题清单 #6）：随游戏重构一并处理。
-- **下个会话从这里开始**：与业主确认 v1.6 主题后，从上方路线第 1 条（视觉：粒子拖尾 + 渐变辉光）或第 4 条（玩法目标物）入手；构建命令在 `harmony/` 内执行；完成后按惯例更新 CHANGELOG / 本文档并推送 cnb。
+- **下个会话从这里开始**：与业主确认 v1.7 主题后，从上方路线第 1 条（视觉：粒子拖尾 + 渐变辉光）或第 4 条（玩法目标物）入手；构建命令在 `harmony/` 内执行；完成后按惯例更新 CHANGELOG / 本文档并推送 cnb。
