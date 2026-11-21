@@ -4,6 +4,20 @@
 
 **版本策略**：采用 **1.x 顺延** —— 每个开发批次或里程碑递增 0.1（`1.0 → 1.1 → 1.2 …`），每个版本对应一个 git tag；文档优化等无代码变更的批次同样占用版本号；自本版起 `AppScope/app.json5` 的 `versionName` / `versionCode` 随版本同步更新。
 
+## [1.5] - 2026-11-21
+
+移动端目录更名 `mobile/` → `harmony/`，并修复 DevEco Studio 打开工程识别问题。
+
+### 变更
+
+- **`mobile/` 目录整体更名为 `harmony/`**（git rename 保留历史），工程名与平台对齐，与未来 `web/`、`server/` 命名规范保持一致；
+- README / docs/architecture.md / HANDOVER 中全部 `mobile/` 引用同步为 `harmony/`；
+- `AppScope/app.json5`：versionName 1.4.0 → **1.5.0**，versionCode 1040000 → 1050000。
+
+### 修复
+
+- **DevEco Studio 打开工程提示「无法识别鸿蒙工程」**：v1.4 工程迁入子目录后，仓库根目录残留的旧 `.idea/` 工作区缓存（未纳入 git）会使 DevEco 误将根目录当作可打开工程，直接打开根目录即报错。已清理该残留缓存，并在文档中显式标注 **DevEco Studio 必须打开 `harmony/` 子目录**（根目录仅存放文档，不含 build-profile.json5 等工程标志文件）。
+
 ## [1.4] - 2026-11-21
 
 目录规范对齐（参考 mark-reading 仓库结构）：根级文档三件套 + 平台工程子目录。

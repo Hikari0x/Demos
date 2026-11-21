@@ -2,7 +2,7 @@
 
 > **用途**：本文档是 Demos 项目的开发记录与交接入口，记录工作背景、已确认的决策、问题清单及解决状态、当前进度与关键技术事实。任何新会话或接手人应先读完本文档再继续工作。
 > **维护约定**：每完成一个阶段性步骤（提交、打 tag、方案变更）后，必须同步更新本文档的「进度快照」与「下一步行动」两节；每批次收尾时同步 CHANGELOG.md。
-> **最后更新**：2026-11-21（会话收尾：v1.3 功能收敛 + v1.4 目录规范对齐已完成并推送 cnb，下步 v1.5 弹球游戏迭代）
+> **最后更新**：2026-11-21（v1.5：`mobile/` 更名 `harmony/` + 修复 DevEco Studio 打开工程识别问题，已推送 cnb，下步 v1.6 弹球游戏迭代）
 
 ---
 
@@ -25,7 +25,7 @@
 | 推送远程 | cnb（业主 2026-11-20 指定：「remote 里有 cnb 的仓库列表，直接推送就可以了」） |
 | 文档 | README（项目说明）+ CHANGELOG（变更记录）+ 本文件（开发记录），三份每批次同步 |
 | 模块形态 | 第一批仍单模块（entry）；common 稳定后再评估拆 HAR（第二批之后） |
-| 目录规范（2026-11-21） | 对齐 mark-reading：根级 README/CHANGELOG/HANDOVER + docs/architecture.md；HarmonyOS 工程整体在 `mobile/`；根级 .gitignore 通用规则 + `mobile/.gitignore` 专用规则；未来 Web/Server 端按同规范加 `web/`、`server/` 目录 |
+| 目录规范（2026-11-21） | 对齐 mark-reading：根级 README/CHANGELOG/HANDOVER + docs/architecture.md；HarmonyOS 工程整体在独立子目录（v1.5 起由 `mobile/` 更名为 `harmony/`，业主 2026-11-21 指令）；根级 .gitignore 通用规则 + `harmony/.gitignore` 专用规则；未来 Web/Server 端按同规范加 `web/`、`server/` 目录 |
 
 ## 3. 问题清单（★ = 第一批项，已于 v1.1 解决；其余为第二批待办）
 
@@ -59,7 +59,7 @@ entry/src/main/ets/
 
 **关键机制**：`RouteName` 常量 + `DemoConfig` 单一数据源，`router_map.json`（JSON 无法引用常量，保持手写但路由名字符串与 `RouteName` 一一对应）+ `DemoConfig` 引用 `RouteName`，消除不同步风险。
 
-> 落地说明（v1.4 时点）：工程实际位于 `mobile/entry/src/main/ets/`；`AppConstants.ets` 已随 v1.3 首页计数器移除而删除（游戏需要存储 key 时重建）；`utils/`、`service/` 未建，游戏需要时再建；上图 `service/` 规划已作废。
+> 落地说明（v1.5 时点）：工程实际位于 `harmony/entry/src/main/ets/`；`AppConstants.ets` 已随 v1.3 首页计数器移除而删除（游戏需要存储 key 时重建）；`utils/`、`service/` 未建，游戏需要时再建；上图 `service/` 规划已作废。
 
 ## 5. 分批实施计划
 
@@ -86,6 +86,7 @@ entry/src/main/ets/
 - [x] v1.2 文档体系优化（README 新增文档导航/版本策略/开发工作流/标准页面模板/开发约定；CHANGELOG 补版本策略；本文档问题清单状态化、计划归档）+ 提交 + tag + 推送 cnb
 - [x] v1.3 功能收敛（2026-11-21 业主确认主体 = 弹球游戏 + 开关灯作业入口）：移除 12 个无关示例页面、首页持久化计数器、axios 依赖与 INTERNET 权限；AppScope 版本对齐（1.3.0）；check/build 通过
 - [x] v1.4 目录规范对齐（参考 mark-reading）：HarmonyOS 工程整体迁入 `mobile/`（git rename 保留历史）；HANDOVER.md 移至根级；.gitignore 拆分为根级通用 + mobile/ 专用；新增 `docs/architecture.md`；AppScope 版本 1.4.0；mobile/ 内构建验证通过
+- [x] v1.5 移动端目录更名（2026-11-21 业主指令）：`mobile/` → `harmony/`（git rename 保留历史）+ 修复 DevEco Studio 打开工程识别问题（清理仓库根目录残留的旧 `.idea/` 缓存；文档显式标注 DevEco 需打开 `harmony/` 子目录、直接打开根目录会提示「无法识别鸿蒙工程」）；README / architecture / HANDOVER 全部引用同步；AppScope 版本 1.5.0；harmony/ 内构建验证通过
 
 ## 7. 关键技术事实（读码结论，接手必读）
 
@@ -94,7 +95,7 @@ entry/src/main/ets/
 - **V1/V2 状态管理并存**：`BallGamePage` 是 `@ComponentV2` + `@ObservedV2`/`@Trace`；其余页面是 V1 `@Component`。V1/V2 不可在同一 struct 内混用；新增页面任选一代，但整个 struct 必须一致。
 - **取参方式**：目标页在 `NavDestination().onReady((ctx: NavDestinationContext) => {...})` 里 `ctx.pathInfo.param as XxxParams` 取参（struct 内无法用生命周期钩子拿 NavDestinationContext）。
 - **现存页面**（v1.3 后仅 3 个）：`Index`（首页启动器）、`LightPage`（开关灯，使用 img_light/img_dark/icon_switch 三张图片）、`BallGamePage`（弹球游戏，纯 Shape 绘制、无图片资源）。
-- **构建命令链**（v1.4 起均在 `mobile/` 工程目录内执行）：改完所有 .ets → `devecocli check arkts <files>`（一次性，勿逐文件跑）→ `devecocli build`（必须成功才算完成）。构建成功后如需真机运行用 `devecocli run --skip-build`。
+- **构建命令链**（v1.5 起均在 `harmony/` 工程目录内执行）：改完所有 .ets → `devecocli check arkts <files>`（一次性，勿逐文件跑）→ `devecocli build`（必须成功才算完成）。构建成功后如需真机运行用 `devecocli run --skip-build`。
 - **ArkTS 硬约束**（高频）：禁 `any/unknown`、对象字面量必须有显式类型、`ForEach` 必须给 key、常量用 `class` + `static readonly`、禁解构、泛型调用显式标参、`@Builder` 返回 void 不可链式、文件顶层 interface/class 不可重名（`arkts-no-decl-merging`）。
 - **签名**：`build-profile.json5` 已含本机调试签名（HarmonyOS 26.0.0），勿改动签名段落。
 
@@ -108,7 +109,7 @@ entry/src/main/ets/
 
 ## 9. 下一步行动
 
-v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4（目录规范对齐）均已完成并推送 cnb（2026-11-21 会话收尾时最新提交 `16b7b49`、最新 tag `v1.4`）。项目已转向**弹球游戏发展方向**：
+v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4（目录规范对齐）/ v1.5（`mobile/` 更名 `harmony/` + DevEco 打开工程修复）均已完成并推送 cnb（最新 tag `v1.5`）。项目已转向**弹球游戏发展方向**：
 
 - **弹球游戏发展路线（无图片资源、纯代码绘制）**：
   1. 视觉：Shape 体系（Circle/Polygon/Path）+ 三种渐变（linear/radial/sweep）+ shadow 辉光 + 纯代码粒子系统（拖尾残影、碰撞爆裂）；实体增多后改 Canvas 逐帧自绘；
@@ -118,4 +119,4 @@ v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4�
   5. 架构：游戏状态机（菜单 / 进行中 / 暂停 / 结算）、固定时间步长物理、游戏常量收敛 `common/constants`；
   6. 逐版本迭代，每版交付一个可感知的玩法 / 视觉增量。
 - 文案资源化（问题清单 #6）：随游戏重构一并处理。
-- **下个会话从这里开始**：与业主确认 v1.5 主题后，从上方路线第 1 条（视觉：粒子拖尾 + 渐变辉光）或第 4 条（玩法目标物）入手；构建命令在 `mobile/` 内执行；完成后按惯例更新 CHANGELOG / 本文档并推送 cnb。
+- **下个会话从这里开始**：与业主确认 v1.6 主题后，从上方路线第 1 条（视觉：粒子拖尾 + 渐变辉光）或第 4 条（玩法目标物）入手；构建命令在 `harmony/` 内执行；完成后按惯例更新 CHANGELOG / 本文档并推送 cnb。

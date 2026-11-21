@@ -9,7 +9,7 @@
 | [README.md](README.md) | 项目说明文档（本文件）：项目是什么、怎么跑起来、怎么扩展 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录文档：按版本记录所有显著变更 |
 | [HANDOVER.md](HANDOVER.md) | 开发记录文档：改造背景、已确认决策、实施计划与关键技术事实 |
-| [docs/architecture.md](docs/architecture.md) | 架构说明：仓库目录规范与 mobile/ 工程内部架构 |
+| [docs/architecture.md](docs/architecture.md) | 架构说明：仓库目录规范与 harmony/ 工程内部架构 |
 
 ## 版本策略
 
@@ -70,11 +70,11 @@ entry/src/main/ets/
 
 ## 目录结构
 
-仓库根级文档 + 平台工程子目录（v1.4 起对齐 mark-reading 目录规范，详见 [docs/architecture.md](docs/architecture.md)）：
+仓库根级文档 + 平台工程子目录（v1.4 起对齐 mark-reading 目录规范，v1.5 起 `mobile/` 更名为 `harmony/`，详见 [docs/architecture.md](docs/architecture.md)）：
 
 ```
 Demos
-├── mobile/                        # HarmonyOS 工程（整体迁入）
+├── harmony/                       # HarmonyOS 工程（v1.5 起由 mobile/ 更名）
 │   ├── AppScope/                  # 应用级配置（app.json5：包名 / versionName 与 git tag 同步）
 │   ├── entry/                     # 唯一 HAP 模块
 │   │   └── src/main/ets/
@@ -90,14 +90,14 @@ Demos
 ├── README.md                      # 项目说明文档（本文件）
 ├── CHANGELOG.md                   # 变更记录文档
 ├── HANDOVER.md                    # 开发记录文档
-└── .gitignore                     # 根级忽略规则（HarmonyOS 专用规则在 mobile/.gitignore）
+└── .gitignore                     # 根级忽略规则（HarmonyOS 专用规则在 harmony/.gitignore）
 ```
 
 ## 快速开始
 
 ### 方式一：DevEco Studio
 
-1. 使用 DevEco Studio 打开 `mobile/` 目录（v1.4 起工程整体位于该目录）；
+1. 使用 DevEco Studio 打开仓库内的 **`harmony/` 子目录**（v1.5 起工程位于该目录；**注意：直接打开仓库根目录会提示「无法识别鸿蒙工程」**，根目录仅存放文档，不含 build-profile.json5 等工程标志文件）；
 2. 等待 ohpm 自动安装依赖（或手动执行 `ohpm install`）；
 3. 连接真机或启动模拟器，配置签名（File → Project Structure → Signing Configs）；
 4. 点击 Run 运行。
@@ -105,7 +105,7 @@ Demos
 ### 方式二：命令行
 
 ```bash
-cd mobile
+cd harmony
 
 # 安装依赖
 ohpm install
@@ -120,7 +120,7 @@ devecocli run
 
 ## 开发工作流
 
-以下命令均在 `mobile/` 目录内执行：
+以下命令均在 `harmony/` 目录内执行：
 
 ```bash
 # 1. 静态检查：对本批次改动的全部 .ets 文件一次性执行（勿逐文件跑）

@@ -1,27 +1,27 @@
 # 架构说明（architecture）
 
-> 本文档描述 Demos 仓库的目录规范与 mobile/ 工程的内部架构。版本路线见 [CHANGELOG.md](../CHANGELOG.md)，开发记录与决策见 [HANDOVER.md](../HANDOVER.md)。
+> 本文档描述 Demos 仓库的目录规范与 harmony/ 工程的内部架构。版本路线见 [CHANGELOG.md](../CHANGELOG.md)，开发记录与决策见 [HANDOVER.md](../HANDOVER.md)。
 
-## 1. 仓库结构（v1.4 起，对齐 mark-reading 目录规范）
+## 1. 仓库结构（v1.4 对齐 mark-reading 目录规范；v1.5 起 `mobile/` 更名 `harmony/`）
 
 ```
 Demos/
-├── mobile/          HarmonyOS 工程（整体：AppScope / entry / hvigor 构建体系）
+├── harmony/         HarmonyOS 工程（整体：AppScope / entry / hvigor 构建体系）
 ├── docs/            架构与设计文档（本文件）
 ├── README.md        项目说明文档
 ├── CHANGELOG.md     变更记录文档（按 1.x 版本记录）
 ├── HANDOVER.md      开发记录 / 交接文档（决策、进度、技术事实）
-└── .gitignore       根级通用忽略规则（HarmonyOS 专用规则在 mobile/.gitignore）
+└── .gitignore       根级通用忽略规则（HarmonyOS 专用规则在 harmony/.gitignore）
 ```
 
 - 三份核心文档放仓库根级，平台工程独立子目录，职责一目了然；
 - 若未来出现 Web / Server 端，按同规范新增 `web/`、`server/` 目录；
-- `mobile/` 内保留原 HarmonyOS 专用 `.gitignore`（oh_modules / build / .hvigor 等）。
+- `harmony/` 内保留原 HarmonyOS 专用 `.gitignore`（oh_modules / build / .hvigor 等）。
 
-## 2. mobile/ 工程架构
+## 2. harmony/ 工程架构
 
 ```
-mobile/
+harmony/
 ├── AppScope/app.json5        应用级配置（bundleName: com.example.demos、versionName 与 git tag 同步）
 └── entry/                    唯一 HAP 模块
     └── src/main/
@@ -56,16 +56,16 @@ mobile/
 - `@ComponentV2` + `@ObservedV2`/`@Trace` 驱动渲染，`setInterval` 16ms 定时器驱动物理循环；
 - 发展方向：纯代码绘制、不导入图片资源（Shape/渐变/粒子/Canvas），玩法向有目标的关卡制演进，路线图见 [HANDOVER.md](../HANDOVER.md) 第 9 节。
 
-## 3. 构建与运行（均在 mobile/ 目录内执行）
+## 3. 构建与运行（均在 harmony/ 目录内执行）
 
 ```bash
-cd mobile
+cd harmony
 ohpm install          # 安装依赖（ohpm 位于 DevEco Studio 内置工具链）
 devecocli build       # 构建（或 hvigorw assembleHap）
 devecocli run --skip-build   # 运行到已连接设备/模拟器
 ```
 
-DevEco Studio 打开 `mobile/` 目录即可识别工程。
+DevEco Studio 需打开 **`harmony/` 子目录**才能识别工程；直接打开仓库根目录会提示「无法识别鸿蒙工程」（根目录仅存放文档，不含 build-profile.json5 等工程标志文件）。
 
 ## 4. 版本管理
 
