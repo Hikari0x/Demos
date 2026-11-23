@@ -2,7 +2,7 @@
 
 > **用途**：本文档是 Demos 项目的开发记录与交接入口，记录工作背景、已确认的决策、问题清单及解决状态、当前进度与关键技术事实。任何新会话或接手人应先读完本文档再继续工作。
 > **维护约定**：每完成一个阶段性步骤（提交、打 tag、方案变更）后，必须同步更新本文档的「进度快照」与「下一步行动」两节；每批次收尾时同步 CHANGELOG.md。
-> **最后更新**：2026-11-21（v1.6：确立目录命名规范 —— 工程文件夹 web / server / harmony + docs 文档包同名子目录，architecture.md 迁入 docs/harmony/，已推送 cnb，下步 v1.7 弹球游戏迭代）
+> **最后更新**：2026-11-23（v1.7：弹球游戏玩法重构 —— 连击计分 + 关卡制弹珠台 + 每日挑战，已推送 cnb，下步 v1.8 打击感 Juice 包 / 成就收集）
 
 ---
 
@@ -88,6 +88,7 @@ entry/src/main/ets/
 - [x] v1.4 目录规范对齐（参考 mark-reading）：HarmonyOS 工程整体迁入 `mobile/`（git rename 保留历史）；HANDOVER.md 移至根级；.gitignore 拆分为根级通用 + mobile/ 专用；新增 `docs/architecture.md`；AppScope 版本 1.4.0；mobile/ 内构建验证通过
 - [x] v1.5 移动端目录更名（2026-11-21 业主指令）：`mobile/` → `harmony/`（git rename 保留历史）+ 修复 DevEco Studio 打开工程识别问题（清理仓库根目录残留的旧 `.idea/` 缓存；文档显式标注 DevEco 需打开 `harmony/` 子目录、直接打开根目录会提示「无法识别鸿蒙工程」）；README / architecture / HANDOVER 全部引用同步；AppScope 版本 1.5.0；harmony/ 内构建验证通过
 - [x] v1.6 目录命名规范确立（2026-11-21 业主指令）：根目录工程文件夹 web / server / harmony + `docs/` 文档包同名子目录；`docs/architecture.md` 迁入 `docs/harmony/architecture.md`（git rename 保留历史），内部相对链接同步；README / HANDOVER 引用路径同步；AppScope 版本 1.6.0；harmony/ 内构建验证通过
+- [x] v1.7 弹球游戏玩法重构（2026-11-23 业主确认「方案一/二/三都做」）：连击 Combo 计分 + 关卡制弹珠台（瞄准发球 / 圆点 / 三种种子布局 / 剩球奖励）+ 每日挑战（日期种子同题关卡）；战绩 Preferences 持久化；BallGamePage 重构为菜单/进行中/结算状态机；新增 GameConfig / GameStorageKeys / GameScoreStore / SeededRandom / Peg / LevelGenerator 六个分层文件；check 0 错误、build SUCCESS；AppScope 版本 1.7.0
 
 ## 7. 关键技术事实（读码结论，接手必读）
 
@@ -97,7 +98,8 @@ entry/src/main/ets/
 - **取参方式**：目标页在 `NavDestination().onReady((ctx: NavDestinationContext) => {...})` 里 `ctx.pathInfo.param as XxxParams` 取参（struct 内无法用生命周期钩子拿 NavDestinationContext）。
 - **现存页面**（v1.3 后仅 3 个）：`Index`（首页启动器）、`LightPage`（开关灯，使用 img_light/img_dark/icon_switch 三张图片）、`BallGamePage`（弹球游戏，纯 Shape 绘制、无图片资源）。
 - **构建命令链**（v1.5 起均在 `harmony/` 工程目录内执行）：改完所有 .ets → `devecocli check arkts <files>`（一次性，勿逐文件跑）→ `devecocli build`（必须成功才算完成）。构建成功后如需真机运行用 `devecocli run --skip-build`。
-- **ArkTS 硬约束**（高频）：禁 `any/unknown`、对象字面量必须有显式类型、`ForEach` 必须给 key、常量用 `class` + `static readonly`、禁解构、泛型调用显式标参、`@Builder` 返回 void 不可链式、文件顶层 interface/class 不可重名（`arkts-no-decl-merging`）。
+- **弹球游戏架构（v1.7）**：`BallGamePage` 状态机 MENU / PLAYING / RESULT；物理 `setInterval` 16ms 固定步长（单球：边界/圆点反弹、底部出口回收、单球 14.4s 超时）；关卡生成 `LevelGenerator`（种子 → 网格/菱形/圆环布局，`SeededRandom` LCG），每日挑战种子 = 当日日期数值；战绩 `GameScoreStore`（Preferences：最高分/最高关卡/今日最佳，存储键见 `GameStorageKeys`）；常量收敛 `GameConfig`。新增圆点类 `Peg`（@ObservedV2 + @Trace alive）。
+- **ArkTS 硬约束**（高频）：禁 `any/unknown`、对象字面量必须有显式类型、`ForEach` 必须给 key、常量用 `class` + `static readonly`、禁解构、泛型调用显式标参、`@Builder` 返回 void 不可链式、文件顶层 interface/class 不可重名（`arkts-no-decl-merging`）；preferences 模块用默认导入 `import preferences from '@ohos.data.preferences'`；组件内取 Context 用 `this.getUIContext().getHostContext()`（`getContext` 已弃用）。
 - **签名**：`build-profile.json5` 已含本机调试签名（HarmonyOS 26.0.0），勿改动签名段落。
 
 ## 8. 新增 Demo 标准流程（v1.1 起生效）
@@ -110,14 +112,15 @@ entry/src/main/ets/
 
 ## 9. 下一步行动
 
-v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4（目录规范对齐）/ v1.5（`mobile/` 更名 `harmony/` + DevEco 打开工程修复）/ v1.6（目录命名规范确立 + architecture.md 迁入 docs/harmony/）均已完成并推送 cnb（最新 tag `v1.6`）。项目已转向**弹球游戏发展方向**：
+v1.1（第一批重构）/ v1.2（文档优化）/ v1.3（功能收敛）/ v1.4（目录规范对齐）/ v1.5（`mobile/` 更名 `harmony/` + DevEco 打开工程修复）/ v1.6（目录命名规范确立）/ v1.7（弹球游戏玩法重构：连击计分 + 关卡制弹珠台 + 每日挑战）均已完成并推送 cnb（最新 tag `v1.7`）。项目已转向**弹球游戏发展方向**：
 
 - **弹球游戏发展路线（无图片资源、纯代码绘制）**：
   1. 视觉：Shape 体系（Circle/Polygon/Path）+ 三种渐变（linear/radial/sweep）+ shadow 辉光 + 纯代码粒子系统（拖尾残影、碰撞爆裂）；实体增多后改 Canvas 逐帧自绘；
   2. UI 图标：SymbolGlyph 系统图标库（`sys.symbol.*`，系统内置、非图片资源）；
-  3. 打击感：`@ohos.vibrator` 震动反馈 + `animateTo` 屏幕震动 / 缩放脉冲；
-  4. 玩法：从「碰撞计数」升级为有目标玩法（钉板 Peggle / 砖块 Breakout / Plinko 落球，任选其一起步），难度曲线 + combo 连击 + 最高分持久化（Preferences）；
-  5. 架构：游戏状态机（菜单 / 进行中 / 暂停 / 结算）、固定时间步长物理、游戏常量收敛 `common/constants`；
-  6. 逐版本迭代，每版交付一个可感知的玩法 / 视觉增量。
-- 文案资源化（问题清单 #6）：随游戏重构一并处理。
-- **下个会话从这里开始**：与业主确认 v1.7 主题后，从上方路线第 1 条（视觉：粒子拖尾 + 渐变辉光）或第 4 条（玩法目标物）入手；构建命令在 `harmony/` 内执行；完成后按惯例更新 CHANGELOG / 本文档并推送 cnb。
+  3. 打击感 Juice 包：`@ohos.vibrator` 震动反馈 + `animateTo` 屏幕震动 / 缩放脉冲 + 音效；
+  4. 玩法目标：✅ v1.7 完成（钉板 Peggle 关卡制 + combo 连击 + 每日挑战 + 战绩持久化）；
+  5. 架构：✅ v1.7 完成（菜单/进行中/结算状态机、16ms 固定步长物理、常量收敛 `GameConfig`/`GameStorageKeys`）；暂停态未做，需要时补；
+  6. 收集与成就：里程碑成就（千分 / 高连击 / 通关数）+ 球体拖尾配色、主题皮肤解锁；
+  7. 逐版本迭代，每版交付一个可感知的玩法 / 视觉增量。
+- 文案资源化（问题清单 #6）：v1.7 新增游戏文案较多，优先级提升，随 v1.8 一并处理。
+- **下个会话从这里开始**：与业主确认 v1.8 主题后，从路线第 1+3 条（打击感 Juice 包：粒子拖尾 + 渐变辉光 + 震动反馈 + 音效）或第 6 条（成就与皮肤收集）入手；构建命令在 `harmony/` 内执行；完成后按惯例更新 CHANGELOG / 本文档并推送 cnb。
